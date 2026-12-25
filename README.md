@@ -8,6 +8,9 @@ both a CLI and a local HTTP daemon. On first use it bootstraps its own Alpine
 root filesystem, and every request gets a fresh workspace that is destroyed
 after artifacts are collected.
 
+**Repository:** [github.com/Robin0052/mayfly](https://github.com/Robin0052/mayfly) ·
+**Release:** [v0.1.0](https://github.com/Robin0052/mayfly/releases/tag/v0.1.0)
+
 - **Engine:** `mayfly-ns-seccomp` — Linux namespaces (user, mount, PID, network,
   IPC, UTS), a read-only Alpine root filesystem via `pivot_root`, dropped
   capabilities + `no_new_privs`, a seccomp-bpf filter, and per-sandbox cgroup v2
@@ -109,6 +112,23 @@ Go binary with `go:embed`. To rebuild them from `helper/init.c`:
 ```sh
 ZIG=/path/to/zig ./scripts/build-helper.sh    # or set CC_AMD64 / CC_ARM64
 ```
+
+### Prebuilt binaries
+
+The [`v0.1.0` GitHub release](https://github.com/Robin0052/mayfly/releases/tag/v0.1.0)
+provides
+[`mayfly-v0.1.0.zip`](https://github.com/Robin0052/mayfly/releases/download/v0.1.0/mayfly-v0.1.0.zip)
+(source tree plus prebuilt static binaries) and
+[`mayfly-v0.1.0.zip.sha256`](https://github.com/Robin0052/mayfly/releases/download/v0.1.0/mayfly-v0.1.0.zip.sha256).
+The zip contains `bin/mayfly` for `linux/amd64` (8,065,184 bytes, SHA-256
+`3819B154BFACB07BD7659A65A960D5973F4479D90EC99177D8E843C02168A344`) and
+`bin/mayfly-arm64`, cross-compiled for `linux/arm64` (7,536,800 bytes, SHA-256
+`8E08597643223F6B2FEB91CC84CCA86140D0A049CAF7E54767B6F7A042E65C2B`) with
+only the supplementary emulated QEMU TCG validation noted above, not native
+arm64 hardware validation; the zip itself has SHA-256
+`c252bb619cd7971bc9cf701cab14f851c28fd7e3cc872b66229a9424211db9bb`.
+`bin/` is ignored by git, so a plain source checkout has no binaries until you
+run `make build` / `make linux-arm64` or extract the release zip.
 
 ## Zero-config quickstart
 
