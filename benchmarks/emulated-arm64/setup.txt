@@ -1,0 +1,37 @@
+downloading Alpine 3.25.1 minirootfs (aarch64)...
+resolving packages (bash, python3...) from APKINDEX...
+downloading 14 packages...
+  + bash 5.3.9-r2 (0.5 MB)
+  + libexpat 2.11.0-r0 (0.1 MB)
+  + libbz2 1.0.8-r6 (0.0 MB)
+  + libffi 3.8.3-r0 (0.0 MB)
+  + libgcc 15.2.0-r9 (0.1 MB)
+  + libpanelw 6.6_p20261114-r0 (0.0 MB)
+  + libncursesw 6.6_p20261114-r0 (0.2 MB)
+  + mpdecimal 4.0.1-r0 (0.1 MB)
+  + libstdc++ 15.2.0-r9 (0.9 MB)
+  + ncurses-terminfo-base 6.6_p20261114-r0 (0.0 MB)
+  + readline 8.3.3-r1 (0.1 MB)
+  + xz-libs 5.8.5-r0 (0.1 MB)
+  + sqlite-libs 3.54.1-r1 (0.9 MB)
+  + python3 3.14.11-r0 (8.5 MB)
+unpacking 14 packages (11.6 MB compressed)...
+rootfs ready at /root/.mayfly/rootfs (14 packages, Alpine 3.25.1 aarch64)
+rootfs: /root/.mayfly/rootfs
+Alpine: 3.25.1 (aarch64)
+mirror: https://dl-cdn.alpinelinux.org/alpine
+packages:
+  bash 5.3.9-r2
+  libbz2 1.0.8-r6
+  libexpat 2.11.0-r0
+  libffi 3.8.3-r0
+  libgcc 15.2.0-r9
+  libncursesw 6.6_p20261114-r0
+  libpanelw 6.6_p20261114-r0
+  libstdc++ 15.2.0-r9
+  mpdecimal 4.0.1-r0
+  ncurses-terminfo-base 6.6_p20261114-r0
+  python3 3.14.11-r0
+  readline 8.3.3-r1
+  sqlite-libs 3.54.1-r1
+  xz-libs 5.8.5-r0

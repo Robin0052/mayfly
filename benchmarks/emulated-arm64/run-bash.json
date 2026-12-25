@@ -1,0 +1,60 @@
+{
+  "id": "e02ca38e69b16813",
+  "status": "ok",
+  "exit_code": 0,
+  "stdout": "arm64-emulated-bash-ok\n",
+  "stderr": "",
+  "stdout_truncated": false,
+  "stderr_truncated": false,
+  "diffs": {
+    "stdout": {
+      "provided": false,
+      "match": false
+    },
+    "stderr": {
+      "provided": false,
+      "match": false
+    }
+  },
+  "timings": {
+    "queue_us": 220,
+    "spawn_us": 561756,
+    "cold_start_us": 1378090,
+    "exec_us": 41867,
+    "run_us": 1472006,
+    "cleanup_us": 159165,
+    "total_us": 3229775
+  },
+  "usage": {
+    "cpu_ms": 643.647,
+    "peak_memory_bytes": 524288,
+    "peak_pids": 1,
+    "oom_killed": false,
+    "enforcement": "cgroupv2"
+  },
+  "isolation": {
+    "engine": "mayfly-ns-seccomp",
+    "user_ns": true,
+    "mount_ns": true,
+    "pid_ns": true,
+    "net_ns": true,
+    "ipc_ns": true,
+    "uts_ns": true,
+    "seccomp": true,
+    "no_new_privs": true,
+    "read_only_root": true,
+    "network_blocked": true,
+    "cgroup": true
+  },
+  "limits": {
+    "timeout_ms": 5000,
+    "cpu_ms": 2000,
+    "cpu_cores": 1,
+    "memory_mb": 128,
+    "pids": 32,
+    "output_bytes": 1048576,
+    "file_bytes": 16777216,
+    "tmpfs_mb": 32
+  },
+  "language": "bash"
+}

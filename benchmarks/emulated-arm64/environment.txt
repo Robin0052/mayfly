@@ -1,0 +1,57 @@
+=== uname ===
+Linux localhost 7.3.9-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-15 07:12:22 aarch64 Linux
+=== os-release ===
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.25.1
+PRETTY_NAME="Alpine Linux v3.25"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+=== cpu ===
+CPU implementer	: 0x41
+2
+=== cmdline ===
+BOOT_IMAGE=/boot/vmlinuz-virt modules=loop,squashfs,sd-mod,usb-storage quiet console=tty0 console=ttyAMA0
+=== meminfo ===
+MemTotal:         984060 kB
+MemFree:          891796 kB
+MemAvailable:     872768 kB
+=== cgroup mounts ===
+none /sys/fs/cgroup cgroup2 rw,relatime 0 0
+=== self cgroup ===
+0::/
+=== cgroup root listing ===
+total 0
+dr-xr-xr-x    2 root     root             0 Dec 25 06:06 .
+drwxr-xr-x    6 root     root             0 Dec 25 06:05 ..
+-r--r--r--    1 root     root             0 Dec 25 06:06 cgroup.controllers
+-rw-r--r--    1 root     root             0 Dec 25 06:06 cgroup.max.depth
+-rw-r--r--    1 root     root             0 Dec 25 06:06 cgroup.max.descendants
+-rw-r--r--    1 root     root             0 Dec 25 06:06 cgroup.procs
+-r--r--r--    1 root     root             0 Dec 25 06:06 cgroup.stat
+-rw-r--r--    1 root     root             0 Dec 25 06:06 cgroup.subtree_control
+-rw-r--r--    1 root     root             0 Dec 25 06:06 cgroup.threads
+-r--r--r--    1 root     root             0 Dec 25 06:06 cpu.stat
+-r--r--r--    1 root     root             0 Dec 25 06:06 cpu.stat.local
+-r--r--r--    1 root     root             0 Dec 25 06:06 cpuset.cpus.effective
+-r--r--r--    1 root     root             0 Dec 25 06:06 cpuset.cpus.isolated
+-r--r--r--    1 root     root             0 Dec 25 06:06 cpuset.mems.effective
+-r--r--r--    1 root     root             0 Dec 25 06:06 dmem.capacity
+-r--r--r--    1 root     root             0 Dec 25 06:06 dmem.current
+-r--r--r--    1 root     root             0 Dec 25 06:06 io.stat
+-r--r--r--    1 root     root             0 Dec 25 06:06 memory.numa_stat
+--w-------    1 root     root             0 Dec 25 06:06 memory.reclaim
+-r--r--r--    1 root     root             0 Dec 25 06:06 memory.stat
+-rw-r--r--    1 root     root             0 Dec 25 06:06 memory.zswap.writeback
+=== cgroup controllers ===
+cpuset cpu io memory hugetlb pids dmem
+=== cgroup subtree_control ===
+=== userns ===
+4003
+=== seccomp/status ===
+CapEff:	000001ffffffffff
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+=== cgroup statfs magic ===
+63677270

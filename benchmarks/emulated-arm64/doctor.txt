@@ -1,0 +1,7 @@
+mayfly 0.1.0 doctor (linux/arm64, kernel 7.3.9-0-virt, bare metal / unknown)
+[ok  ] rootfs           /root/.mayfly/rootfs is ready (Alpine 3.25.1, python3 3.14.11-r0, bash 5.3.9-r2)
+[ok  ] user_namespaces  max_user_namespaces=4003 (unprivileged user namespaces available)
+[ok  ] helper           embedded mayfly-init (arm64) materialized at <home>/bin, sha256=5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75
+[ok  ] cgroup           cgroup v2 enforcement active at /sys/fs/cgroup/mayfly (memory.max, pids.max, cpu.max, cpu.stat)
+[ok  ] self_test        probe sandbox succeeded: cold_start=1020.93 ms, enforcement=cgroupv2, cgroup=true, total=3983.30 ms
+overall: OK

@@ -1,0 +1,62 @@
+{
+  "id": "87873dffef9e74bb",
+  "status": "cpu_limit",
+  "exit_code": -1,
+  "signal": 9,
+  "stdout": "",
+  "stderr": "",
+  "stdout_truncated": false,
+  "stderr_truncated": false,
+  "diffs": {
+    "stdout": {
+      "provided": false,
+      "match": false
+    },
+    "stderr": {
+      "provided": false,
+      "match": false
+    }
+  },
+  "timings": {
+    "queue_us": 290,
+    "spawn_us": 753801,
+    "cold_start_us": 1320913,
+    "exec_us": 99650,
+    "run_us": 5394420,
+    "cleanup_us": 289819,
+    "total_us": 7296920
+  },
+  "usage": {
+    "cpu_ms": 2230.358,
+    "peak_memory_bytes": 1503232,
+    "peak_pids": 1,
+    "oom_killed": false,
+    "enforcement": "cgroupv2"
+  },
+  "isolation": {
+    "engine": "mayfly-ns-seccomp",
+    "user_ns": true,
+    "mount_ns": true,
+    "pid_ns": true,
+    "net_ns": true,
+    "ipc_ns": true,
+    "uts_ns": true,
+    "seccomp": true,
+    "no_new_privs": true,
+    "read_only_root": true,
+    "network_blocked": true,
+    "cgroup": true
+  },
+  "limits": {
+    "timeout_ms": 5000,
+    "cpu_ms": 2000,
+    "cpu_cores": 1,
+    "memory_mb": 128,
+    "pids": 32,
+    "output_bytes": 1048576,
+    "file_bytes": 16777216,
+    "tmpfs_mb": 32
+  },
+  "language": "python",
+  "error": "CPU budget of 2000 ms exhausted"
+}

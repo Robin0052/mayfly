@@ -1,0 +1,8 @@
+mayfly: 2026/12/23 09:54:55.750250 engine=mayfly-ns-seccomp version=0.1.0 rootfs=/mnt/host/wsl/mayfly/rootfs alpine=3.25.1 python3=3.14.11-r0 bash=5.3.9-r2 enforcement=cgroupv2 max_concurrency=512 helper_sha256=3a44b0c00fd0a984002843af71209fc3e59f0ee7775eef6ddb7b2c06fa4686a4
+mayfly: 2026/12/23 09:54:55.812562 warmup bash ok: cold_start=45.00ms total=62.26ms
+mayfly: 2026/12/23 09:54:56.036513 warmup python ok: cold_start=94.41ms total=223.91ms
+mayfly: 2026/12/23 09:54:56.036823 listening on unix:///mnt/host/wsl/mayfly-bench1.sock
+mayfly: 2026/12/23 09:54:56.036831 listening on http:///mnt/host/wsl/mayfly-bench1.sock
+mayfly: 2026/12/23 09:54:56.036834 warning: TCP API on /mnt/host/wsl/mayfly-bench1.sock is unauthenticated; bind to loopback or firewall it
+mayfly: 2026/12/23 09:54:56.036845 ready
+mayfly: 2026/12/23 09:55:41.685666 shutdown complete

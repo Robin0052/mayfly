@@ -1,0 +1,60 @@
+{
+  "id": "d53104eaf29b66d7",
+  "status": "ok",
+  "exit_code": 0,
+  "stdout": "hello\n",
+  "stderr": "",
+  "stdout_truncated": false,
+  "stderr_truncated": false,
+  "diffs": {
+    "stdout": {
+      "provided": false,
+      "match": false
+    },
+    "stderr": {
+      "provided": false,
+      "match": false
+    }
+  },
+  "timings": {
+    "queue_us": 239,
+    "spawn_us": 1897987,
+    "cold_start_us": 2311542,
+    "exec_us": 62604,
+    "run_us": 21792254,
+    "cleanup_us": 103682,
+    "total_us": 24281072
+  },
+  "usage": {
+    "cpu_ms": 15123.893,
+    "peak_memory_bytes": 4079616,
+    "peak_pids": 1,
+    "oom_killed": false,
+    "enforcement": "cgroupv2"
+  },
+  "isolation": {
+    "engine": "mayfly-ns-seccomp",
+    "user_ns": true,
+    "mount_ns": true,
+    "pid_ns": true,
+    "net_ns": true,
+    "ipc_ns": true,
+    "uts_ns": true,
+    "seccomp": true,
+    "no_new_privs": true,
+    "read_only_root": true,
+    "network_blocked": true,
+    "cgroup": true
+  },
+  "limits": {
+    "timeout_ms": 30000,
+    "cpu_ms": 20000,
+    "cpu_cores": 1,
+    "memory_mb": 128,
+    "pids": 32,
+    "output_bytes": 1048576,
+    "file_bytes": 16777216,
+    "tmpfs_mb": 32
+  },
+  "language": "python"
+}

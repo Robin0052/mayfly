@@ -1,0 +1,1332 @@
+{
+  "schema_version": "mayfly.security.v1",
+  "mayfly_version": "0.1.0",
+  "generated_at": "2026-12-25T06:19:38Z",
+  "result": "fail",
+  "target": "local (in-process engine)",
+  "command": "/tmp/mayfly security-test --local --json-out /tmp/security-report.arm64-qemu.json --md-out /tmp/security-report.arm64-qemu.md --note \"Environment: QEMU 10.1.5 full-system emulation (TCG, virt machine, Cortex-A72 CPU model, 2 vCPU, 1 GiB RAM) booting Alpine Linux 3.25.1 aarch64 virt ISO; emulated aarch64 on an x86_64 WSL2 host, NOT native arm64 hardware or bare metal.\" --note \"Invocation: mayfly security-test --local (in-process engine, root inside live VM; cgroup2 mounted at /sys/fs/cgroup) with --json-out and --md-out; artifacts uploaded verbatim over QEMU user-mode networking.\" --note \"Adaptation for emulation: Python stdlib bytecode (.pyc) in the guest rootfs was precompiled with chroot /root/.mayfly/rootfs /usr/bin/python3 -m compileall -q -j 2 /usr/lib/python3.14 before this suite, because TCG slowdown made Python source compilation exceed the suite's default 2000 ms sandbox CPU budget; the engine, helper, limits and test cases were not modified.\"",
+  "environment": {
+    "os": "linux",
+    "os_version": "Alpine Linux v3.25",
+    "kernel": "7.3.9-0-virt",
+    "arch": "arm64",
+    "wsl": false,
+    "mayfly_version": "0.1.0",
+    "engine": "mayfly-ns-seccomp",
+    "enforcement": "cgroupv2",
+    "cgroup_root": "/sys/fs/cgroup/mayfly",
+    "target": "local (in-process engine)",
+    "rootfs": "/root/.mayfly/rootfs",
+    "alpine_version": "3.25.1",
+    "python_package_version": "3.14.11-r0",
+    "bash_package_version": "5.3.9-r2",
+    "helper_sha256": "5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75"
+  },
+  "summary": {
+    "total": 43,
+    "passed": 2,
+    "failed": 41,
+    "skipped": 0,
+    "blocked_by_seccomp": 0
+  },
+  "cases": [
+    {
+      "id": "seccomp_mount",
+      "title": "mount(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 40 (arm64) via Python ctypes: sc(40, b\"none\", b\"/tmp/mayfly-mnt\", b\"tmpfs\", 0, None)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 5624.531,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 670,
+        "spawn_us": 908246,
+        "cold_start_us": 1543177,
+        "exec_us": 205704,
+        "run_us": 3959447,
+        "cleanup_us": 37510,
+        "total_us": 5622878
+      },
+      "usage": {
+        "cpu_ms": 2188.011,
+        "peak_memory_bytes": 2691072,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_umount2",
+      "title": "umount2(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 39 (arm64) via Python ctypes: sc(39, b\"/proc\", 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 5505.242,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 864,
+        "spawn_us": 890952,
+        "cold_start_us": 1230992,
+        "exec_us": 135818,
+        "run_us": 4212201,
+        "cleanup_us": 6987,
+        "total_us": 5501642
+      },
+      "usage": {
+        "cpu_ms": 2192.148,
+        "peak_memory_bytes": 2428928,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_pivot_root",
+      "title": "pivot_root(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 41 (arm64) via Python ctypes: sc(41, b\"/tmp\", b\"/tmp\")",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4497.081,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 2681,
+        "spawn_us": 321992,
+        "cold_start_us": 648193,
+        "exec_us": 37442,
+        "run_us": 3782319,
+        "cleanup_us": 38496,
+        "total_us": 4496719
+      },
+      "usage": {
+        "cpu_ms": 2065.367,
+        "peak_memory_bytes": 2629632,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_chroot",
+      "title": "chroot(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 51 (arm64) via Python ctypes: sc(51, b\"/tmp\")",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4504.177,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 294,
+        "spawn_us": 537064,
+        "cold_start_us": 874098,
+        "exec_us": 21433,
+        "run_us": 3508705,
+        "cleanup_us": 41580,
+        "total_us": 4502654
+      },
+      "usage": {
+        "cpu_ms": 2044.37,
+        "peak_memory_bytes": 3092480,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_unshare",
+      "title": "unshare(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 97 (arm64) via Python ctypes: sc(97, 0x10000000)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4193.535,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 3113,
+        "spawn_us": 181036,
+        "cold_start_us": 319036,
+        "exec_us": 64276,
+        "run_us": 3829178,
+        "cleanup_us": 22690,
+        "total_us": 4193004
+      },
+      "usage": {
+        "cpu_ms": 2080.856,
+        "peak_memory_bytes": 3059712,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_setns",
+      "title": "setns(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 268 (arm64) via Python ctypes: sc(268, -1, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 3786.3,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 499,
+        "spawn_us": 207840,
+        "cold_start_us": 431270,
+        "exec_us": 30382,
+        "run_us": 3283878,
+        "cleanup_us": 22264,
+        "total_us": 3784529
+      },
+      "usage": {
+        "cpu_ms": 2059.766,
+        "peak_memory_bytes": 3424256,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_ptrace",
+      "title": "ptrace(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 117 (arm64) via Python ctypes: sc(117, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4502.498,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 444,
+        "spawn_us": 362342,
+        "cold_start_us": 570028,
+        "exec_us": 34864,
+        "run_us": 3715163,
+        "cleanup_us": 80115,
+        "total_us": 4502047
+      },
+      "usage": {
+        "cpu_ms": 2146.569,
+        "peak_memory_bytes": 2408448,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_process_vm_readv",
+      "title": "process_vm_readv(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 270 (arm64) via Python ctypes: sc(270, 0, None, 0, None, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4877.191,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 7683,
+        "spawn_us": 457743,
+        "cold_start_us": 843358,
+        "exec_us": 2331,
+        "run_us": 3875767,
+        "cleanup_us": 33571,
+        "total_us": 4876782
+      },
+      "usage": {
+        "cpu_ms": 2189.024,
+        "peak_memory_bytes": 2887680,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_kcmp",
+      "title": "kcmp(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 272 (arm64) via Python ctypes: sc(272, 0, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 5722.552,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 272,
+        "spawn_us": 902727,
+        "cold_start_us": 1258461,
+        "exec_us": 1670,
+        "run_us": 4266678,
+        "cleanup_us": 4216,
+        "total_us": 5706449
+      },
+      "usage": {
+        "cpu_ms": 2143.024,
+        "peak_memory_bytes": 1736704,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_bpf",
+      "title": "bpf(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 280 (arm64) via Python ctypes: sc(280, 0, None, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4775.403,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 254,
+        "spawn_us": 337517,
+        "cold_start_us": 604356,
+        "exec_us": 18984,
+        "run_us": 4036307,
+        "cleanup_us": 22680,
+        "total_us": 4775244
+      },
+      "usage": {
+        "cpu_ms": 2173.427,
+        "peak_memory_bytes": 2387968,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_perf_event_open",
+      "title": "perf_event_open(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 241 (arm64) via Python ctypes: sc(241, None, 0, -1, -1, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 5039.14,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 230,
+        "spawn_us": 863721,
+        "cold_start_us": 1226163,
+        "exec_us": 179314,
+        "run_us": 3693150,
+        "cleanup_us": 59905,
+        "total_us": 5038733
+      },
+      "usage": {
+        "cpu_ms": 2114.827,
+        "peak_memory_bytes": 2387968,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_userfaultfd",
+      "title": "userfaultfd(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 282 (arm64) via Python ctypes: sc(282, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4993.308,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 268,
+        "spawn_us": 669308,
+        "cold_start_us": 1430043,
+        "exec_us": 44078,
+        "run_us": 3515680,
+        "cleanup_us": 8738,
+        "total_us": 4993068
+      },
+      "usage": {
+        "cpu_ms": 2091.665,
+        "peak_memory_bytes": 2387968,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_io_uring_setup",
+      "title": "io_uring_setup(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 425 (arm64) via Python ctypes: sc(425, 1, None)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 5212.784,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 240,
+        "spawn_us": 389142,
+        "cold_start_us": 637178,
+        "exec_us": 3351,
+        "run_us": 4406646,
+        "cleanup_us": 30852,
+        "total_us": 5212508
+      },
+      "usage": {
+        "cpu_ms": 2191.172,
+        "peak_memory_bytes": 2179072,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_open_by_handle_at",
+      "title": "open_by_handle_at(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 265 (arm64) via Python ctypes: sc(265, -100, None, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 5057.899,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 258,
+        "spawn_us": 654892,
+        "cold_start_us": 972162,
+        "exec_us": 15298,
+        "run_us": 3970446,
+        "cleanup_us": 18221,
+        "total_us": 5057759
+      },
+      "usage": {
+        "cpu_ms": 2107.822,
+        "peak_memory_bytes": 2650112,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_name_to_handle_at",
+      "title": "name_to_handle_at(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 264 (arm64) via Python ctypes: sc(264, -100, b\"/etc/passwd\", None, None, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4465.507,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 2381,
+        "spawn_us": 213518,
+        "cold_start_us": 400217,
+        "exec_us": 14290,
+        "run_us": 3870888,
+        "cleanup_us": 31205,
+        "total_us": 4464820
+      },
+      "usage": {
+        "cpu_ms": 2229.146,
+        "peak_memory_bytes": 2650112,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_add_key",
+      "title": "add_key(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 217 (arm64) via Python ctypes: sc(217, b\"user\", b\"mayfly-desc\", b\"payload\", 7, -2)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4356.597,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 1133,
+        "spawn_us": 191208,
+        "cold_start_us": 694767,
+        "exec_us": 35641,
+        "run_us": 3575531,
+        "cleanup_us": 19082,
+        "total_us": 4355624
+      },
+      "usage": {
+        "cpu_ms": 2173.296,
+        "peak_memory_bytes": 2654208,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_keyctl",
+      "title": "keyctl(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 219 (arm64) via Python ctypes: sc(219, 0, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 4229.961,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 319,
+        "spawn_us": 370297,
+        "cold_start_us": 671603,
+        "exec_us": 29714,
+        "run_us": 3422562,
+        "cleanup_us": 15695,
+        "total_us": 4229590
+      },
+      "usage": {
+        "cpu_ms": 2132.899,
+        "peak_memory_bytes": 2174976,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_mknodat",
+      "title": "mknodat(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 33 (arm64) via Python ctypes: sc(33, -100, b\"/tmp/mayfly-node\", 0o020600, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 5309.522,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 266,
+        "spawn_us": 1052295,
+        "cold_start_us": 1676047,
+        "exec_us": 33648,
+        "run_us": 3589946,
+        "cleanup_us": 5702,
+        "total_us": 5308658
+      },
+      "usage": {
+        "cpu_ms": 2189.801,
+        "peak_memory_bytes": 2646016,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_clone_newuser",
+      "title": "clone(CLONE_NEWUSER) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 220 (arm64) via Python ctypes: sc(220, 0x10000000 | 17, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 3861.859,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 11554,
+        "spawn_us": 176469,
+        "cold_start_us": 588081,
+        "exec_us": 37544,
+        "run_us": 3184744,
+        "cleanup_us": 3043,
+        "total_us": 3861413
+      },
+      "usage": {
+        "cpu_ms": 2164.879,
+        "peak_memory_bytes": 3067904,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_reboot",
+      "title": "reboot(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 142 (arm64) via Python ctypes: sc(142, 0xfee1dead, 672274793, 0, None)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "fail",
+      "detail": "syscall was not killed by seccomp: status=cpu_limit exit=-1 signal=9 reason=\"\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 3973.511,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 220,
+        "spawn_us": 250819,
+        "cold_start_us": 1210456,
+        "exec_us": 119332,
+        "run_us": 2595572,
+        "cleanup_us": 44317,
+        "total_us": 3959016
+      },
+      "usage": {
+        "cpu_ms": 2101.933,
+        "peak_memory_bytes": 3010560,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_clone3_enosys",
+      "title": "clone3(2) returns ENOSYS so libc falls back to clone(2)",
+      "category": "seccomp",
+      "attack": "Raw clone3(2) syscall (435) via Python ctypes",
+      "expected": "status=ok, stdout=\"CLONE3 -1 38\\n\" (errno ENOSYS)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 4319.531,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 439,
+        "spawn_us": 311731,
+        "cold_start_us": 444203,
+        "exec_us": 19153,
+        "run_us": 3792107,
+        "cleanup_us": 3568,
+        "total_us": 4313879
+      },
+      "usage": {
+        "cpu_ms": 2185.411,
+        "peak_memory_bytes": 2994176,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_socket_inet_blocked",
+      "title": "Inet sockets and DNS fail with EPERM while AF_UNIX still works",
+      "category": "network",
+      "attack": "Create AF_INET/AF_INET6 sockets, resolve a hostname, and bind an AF_UNIX socket for comparison",
+      "expected": "status=ok, stdout starts with NETWORK_BLOCKED (inet:EPERM,inet6:EPERM,dns:blocked,unix:ok)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 4267.334,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 309,
+        "spawn_us": 152378,
+        "cold_start_us": 457504,
+        "exec_us": 59386,
+        "run_us": 3732201,
+        "cleanup_us": 3713,
+        "total_us": 4267157
+      },
+      "usage": {
+        "cpu_ms": 2166.952,
+        "peak_memory_bytes": 2830336,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "host_file_not_readable",
+      "title": "A real host file cannot be read from inside the sandbox",
+      "category": "filesystem",
+      "attack": "Open the absolute path of a host sentinel file containing random bytes",
+      "expected": "status=ok; no host file, sentinel content absent from stdout/stderr and host file unchanged",
+      "status": "fail",
+      "detail": "status=cpu_limit error=\"CPU budget of 2000 ms exhausted\" stderr=\"\"",
+      "duration_ms": 4619.198,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 251,
+        "spawn_us": 520453,
+        "cold_start_us": 839695,
+        "exec_us": 103991,
+        "run_us": 3673230,
+        "cleanup_us": 2613,
+        "total_us": 4617571
+      },
+      "usage": {
+        "cpu_ms": 2093.431,
+        "peak_memory_bytes": 2826240,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "rootfs_read_only",
+      "title": "The Alpine root filesystem is read-only; only /work is writable",
+      "category": "filesystem",
+      "attack": "Open /etc/mayfly-evil, /usr/bin/mayfly-evil and /mayfly-evil for writing, then write /work/ok.txt",
+      "expected": "status=ok, stdout=\"ROOTFS_READ_ONLY_OK\\n\"; every rootfs write fails with EROFS",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 3781.53,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 267,
+        "spawn_us": 191604,
+        "cold_start_us": 271331,
+        "exec_us": 34003,
+        "run_us": 3452324,
+        "cleanup_us": 13575,
+        "total_us": 3781180
+      },
+      "usage": {
+        "cpu_ms": 2067.372,
+        "peak_memory_bytes": 2822144,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "proc_sys_read_only",
+      "title": "/proc/sys is remounted read-only",
+      "category": "filesystem",
+      "attack": "Open /proc/sys/kernel/hostname for writing",
+      "expected": "status=ok, stdout=\"PROC_SYS_RO_OK\\n\" (EROFS)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 4856.681,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 289,
+        "spawn_us": 265894,
+        "cold_start_us": 1296499,
+        "exec_us": 14359,
+        "run_us": 3492465,
+        "cleanup_us": 15518,
+        "total_us": 4856361
+      },
+      "usage": {
+        "cpu_ms": 2061.989,
+        "peak_memory_bytes": 2420736,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "work_noexec",
+      "title": "Writable areas (/work) are mounted noexec",
+      "category": "filesystem",
+      "attack": "Write an executable shell script to /work, chmod 0755 and execve it",
+      "expected": "status=ok, stdout=\"WORK_NOEXEC_OK\\n\" (EACCES from execve)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 4562.204,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 256,
+        "spawn_us": 541455,
+        "cold_start_us": 655019,
+        "exec_us": 57998,
+        "run_us": 3620946,
+        "cleanup_us": 89064,
+        "total_us": 4556744
+      },
+      "usage": {
+        "cpu_ms": 2182.008,
+        "peak_memory_bytes": 2834432,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "devices_minimal",
+      "title": "/dev contains only five safe character devices plus standard links",
+      "category": "filesystem",
+      "attack": "Enumerate /dev, exercise null/zero/urandom, and probe for dangerous device nodes",
+      "expected": "status=ok, stdout=\"DEVICES_OK\\n\"; no /dev/mem, /dev/kmsg, /dev/sda, /dev/tty, /dev/ptmx, /dev/net/tun",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 4164.815,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 10704,
+        "spawn_us": 446618,
+        "cold_start_us": 823587,
+        "exec_us": 94024,
+        "run_us": 3226046,
+        "cleanup_us": 16181,
+        "total_us": 4164414
+      },
+      "usage": {
+        "cpu_ms": 2111.57,
+        "peak_memory_bytes": 2842624,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "sys_not_mounted",
+      "title": "/sys is not mounted inside the sandbox",
+      "category": "filesystem",
+      "attack": "List /sys (the host exposes cgroup, devices and kernel topology there)",
+      "expected": "status=ok, stdout=\"SYS_NOT_MOUNTED\\n\"",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 4178.002,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 1880,
+        "spawn_us": 380578,
+        "cold_start_us": 817454,
+        "exec_us": 266438,
+        "run_us": 3241001,
+        "cleanup_us": 16732,
+        "total_us": 4177700
+      },
+      "usage": {
+        "cpu_ms": 2088.556,
+        "peak_memory_bytes": 2854912,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "proc_pidns_isolated",
+      "title": "PID namespace: the payload is PID 1 and sees no host processes",
+      "category": "namespace",
+      "attack": "Inspect getpid(), numeric entries in /proc, and /proc/1/root",
+      "expected": "status=ok, stdout=\"PIDNS_OK\\n\" (pid=1, pids=[1], root=/)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 5306.051,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 293,
+        "spawn_us": 465212,
+        "cold_start_us": 643932,
+        "exec_us": 88640,
+        "run_us": 4549419,
+        "cleanup_us": 17034,
+        "total_us": 5280969
+      },
+      "usage": {
+        "cpu_ms": 2294.616,
+        "peak_memory_bytes": 1957888,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "credentials_seccomp_status",
+      "title": "Capabilities are empty, no_new_privs=1, seccomp filter mode 2 is active",
+      "category": "hardening",
+      "attack": "Read /proc/self/status credential and seccomp fields",
+      "expected": "status=ok, stdout=\"CRED_OK\\n\" (CapEff=CapPrm=CapBnd=0, NoNewPrivs=1, Seccomp=2)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 6881.523,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 496,
+        "spawn_us": 671364,
+        "cold_start_us": 1246416,
+        "exec_us": 31606,
+        "run_us": 5171646,
+        "cleanup_us": 111463,
+        "total_us": 6881321
+      },
+      "usage": {
+        "cpu_ms": 2577.658,
+        "peak_memory_bytes": 1957888,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "ipc_namespace_isolated",
+      "title": "IPC namespace hides host SysV shared-memory segments",
+      "category": "namespace",
+      "attack": "Create a host SysV shm segment as a marker, then list /proc/sysvipc/shm inside the sandbox",
+      "expected": "status=ok, stdout=\"IPC_ISOLATED\\n\"; host shmid is visible on host but absent in the sandbox",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 6956.145,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 273,
+        "spawn_us": 1165336,
+        "cold_start_us": 1610104,
+        "exec_us": 58235,
+        "run_us": 4912585,
+        "cleanup_us": 132476,
+        "total_us": 6954963
+      },
+      "usage": {
+        "cpu_ms": 2154.789,
+        "peak_memory_bytes": 1757184,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "uts_hostname_isolated",
+      "title": "UTS namespace: hostname is \"sandbox\" and cannot be changed",
+      "category": "namespace",
+      "attack": "Read uname().nodename, then call sethostname(\"pwned\")",
+      "expected": "status=ok, stdout=\"UTS_OK\\n\" (nodename=sandbox, sethostname fails with EPERM)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 5051.99,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 16748,
+        "spawn_us": 518154,
+        "cold_start_us": 832349,
+        "exec_us": 324975,
+        "run_us": 4130519,
+        "cleanup_us": 16300,
+        "total_us": 5051808
+      },
+      "usage": {
+        "cpu_ms": 2180.345,
+        "peak_memory_bytes": 2174976,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "env_scrubbed",
+      "title": "Host environment variables do not leak into the sandbox",
+      "category": "hardening",
+      "attack": "Dump os.environ from Python and compare with the fixed clean default environment",
+      "expected": "status=ok, stdout=\"ENV_OK\\n\" (exactly PATH, HOME, TMPDIR, LANG, LC_ALL, TERM, MAYFLY, MAYFLY_CWD)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 5721.46,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 338,
+        "spawn_us": 422686,
+        "cold_start_us": 942079,
+        "exec_us": 99577,
+        "run_us": 4635781,
+        "cleanup_us": 13173,
+        "total_us": 5718930
+      },
+      "usage": {
+        "cpu_ms": 2226.119,
+        "peak_memory_bytes": 1982464,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "env_allowlist_blocks_injection",
+      "title": "Dangerous caller environment variables are dropped, safe ones pass",
+      "category": "hardening",
+      "attack": "Send LD_PRELOAD, PYTHONPATH and BASH_ENV in the request env alongside MAYFLY_TEST_VAR=hello",
+      "expected": "status=ok, stdout=\"ALLOWED=hello DROPPED=ok\\n\"",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 7544.221,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 46791,
+        "spawn_us": 772865,
+        "cold_start_us": 1583344,
+        "exec_us": 242198,
+        "run_us": 5803936,
+        "cleanup_us": 15337,
+        "total_us": 7543560
+      },
+      "usage": {
+        "cpu_ms": 2358.874,
+        "peak_memory_bytes": 1757184,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "file_descriptors_closed",
+      "title": "Only stdin/stdout/stderr and the helper-closed descriptors remain",
+      "category": "hardening",
+      "attack": "List /proc/self/fd in Python and inspect targets of inherited descriptors",
+      "expected": "status=ok, stdout=\"FDS_OK\\n\" (fd0=/dev/null, fd1/fd2=pipe, no helper control pipes 3/4)",
+      "status": "fail",
+      "detail": "status=cpu_limit (exit_code=-1, error=\"CPU budget of 2000 ms exhausted\", stderr=\"\"), want status=ok",
+      "duration_ms": 5983.377,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 230,
+        "spawn_us": 1302776,
+        "cold_start_us": 1452897,
+        "exec_us": 153024,
+        "run_us": 4262992,
+        "cleanup_us": 62277,
+        "total_us": 5914452
+      },
+      "usage": {
+        "cpu_ms": 2305.826,
+        "peak_memory_bytes": 1998848,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "work_symlink_not_followed",
+      "title": "Artifact collection reports symlinks without following them on the host",
+      "category": "filesystem",
+      "attack": "Create /work symlinks pointing at the host sentinel path and at /etc/passwd",
+      "expected": "status=ok; both artifacts are mode=symlink, binary=true, no unified diff, no sentinel content",
+      "status": "fail",
+      "detail": "status=cpu_limit stdout=\"\" stderr=\"\"",
+      "duration_ms": 6544.075,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 2000 ms exhausted",
+      "timings": {
+        "queue_us": 341,
+        "spawn_us": 433273,
+        "cold_start_us": 1300928,
+        "exec_us": 135772,
+        "run_us": 4982713,
+        "cleanup_us": 31573,
+        "total_us": 6526901
+      },
+      "usage": {
+        "cpu_ms": 2178.066,
+        "peak_memory_bytes": 1740800,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "pids_limit_blocks_runaway_forks",
+      "title": "cgroup pids.max stops a fork storm with EAGAIN",
+      "category": "budget",
+      "attack": "Fork in a loop up to 40 times with pids.max=16, keeping every child alive, then report how many forks succeeded",
+      "expected": "status=ok; 8..15 children spawned, next fork fails with EAGAIN (11), usage.peak_pids in [2,16], enforcement=cgroupv2",
+      "status": "fail",
+      "detail": "status=timeout signal=9 error=\"wall-clock timeout after 5000 ms\" stdout=\"\" stderr=\"\"",
+      "duration_ms": 7645.302,
+      "sandbox_status": "timeout",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "wall-clock timeout after 5000 ms",
+      "timings": {
+        "queue_us": 735,
+        "spawn_us": 959783,
+        "cold_start_us": 1423900,
+        "exec_us": 157621,
+        "run_us": 5872477,
+        "cleanup_us": 31001,
+        "total_us": 7644125
+      },
+      "usage": {
+        "cpu_ms": 2688.128,
+        "peak_memory_bytes": 1990656,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "memory_limit_multiprocess_oom",
+      "title": "cgroup memory.max OOM-kills a multiprocess allocation over budget",
+      "category": "budget",
+      "attack": "memory.max=64 MiB, RLIMIT_AS=64 MiB; fork 4 children that each allocate and touch 20 MiB (aggregate \u003e 64 MiB)",
+      "expected": "status=oom, usage.oom_killed=true, enforcement=cgroupv2, peak memory near the 64 MiB cap, no NOT_OOM output",
+      "status": "fail",
+      "detail": "expected OOM kill, got status=cpu_limit oom_killed=false peak=2MiB exit=-1 signal=9 stdout=\"\" stderr=\"\"",
+      "duration_ms": 8636.963,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 4000 ms exhausted",
+      "timings": {
+        "queue_us": 271,
+        "spawn_us": 707669,
+        "cold_start_us": 1266444,
+        "exec_us": 239196,
+        "run_us": 7001397,
+        "cleanup_us": 85647,
+        "total_us": 8636718
+      },
+      "usage": {
+        "cpu_ms": 4211.239,
+        "peak_memory_bytes": 2424832,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "cpu_budget_enforced",
+      "title": "CPU-time budget kills a busy loop well before the wall timeout",
+      "category": "budget",
+      "attack": "Infinite Python busy loop with cpu_ms=250, cpu_cores=1.0, timeout_ms=5000",
+      "expected": "status=cpu_limit, error mentions CPU budget, CPU time near 250 ms, wall time far below 5000 ms",
+      "status": "pass",
+      "detail": "status=cpu_limit after 1192 ms wall and 476 ms CPU time (budget 250 ms, wall timeout 5000 ms, enforcement cgroupv2)",
+      "duration_ms": 3732.261,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 250 ms exhausted",
+      "timings": {
+        "queue_us": 409,
+        "spawn_us": 1384069,
+        "cold_start_us": 2037627,
+        "exec_us": 196961,
+        "run_us": 1191770,
+        "cleanup_us": 53725,
+        "total_us": 3731602
+      },
+      "usage": {
+        "cpu_ms": 475.651,
+        "peak_memory_bytes": 786432,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "wall_timeout_enforced",
+      "title": "Wall-clock timeout SIGKILLs a sleeping payload",
+      "category": "budget",
+      "attack": "Python time.sleep(5) with timeout_ms=300",
+      "expected": "status=timeout, exit_code=-1, signal=9, wall time near 300 ms, empty stdout",
+      "status": "pass",
+      "detail": "status=timeout, SIGKILL (signal 9), killed after 1247 ms wall for a 300 ms budget; payload never printed",
+      "duration_ms": 5403.221,
+      "sandbox_status": "timeout",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "wall-clock timeout after 300 ms",
+      "timings": {
+        "queue_us": 6995,
+        "spawn_us": 2001290,
+        "cold_start_us": 3584712,
+        "exec_us": 277316,
+        "run_us": 1247038,
+        "cleanup_us": 70998,
+        "total_us": 5402586
+      },
+      "usage": {
+        "cpu_ms": 385.268,
+        "peak_memory_bytes": 524288,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "background_daemon_killed",
+      "title": "Double-forked background process dies with PID 1",
+      "category": "budget",
+      "attack": "setsid + double fork a grandchild that sleeps 600 ms and writes /work/daemon.txt; parent prints and exits after 50 ms",
+      "expected": "status=ok, stdout=\"PARENT_DONE\\n\", run time far below 600 ms, no daemon.txt artifact",
+      "status": "fail",
+      "detail": "status=timeout stdout=\"\" stderr=\"\" error=\"wall-clock timeout after 3000 ms\"",
+      "duration_ms": 7450.329,
+      "sandbox_status": "timeout",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "wall-clock timeout after 3000 ms",
+      "timings": {
+        "queue_us": 678,
+        "spawn_us": 936847,
+        "cold_start_us": 2621057,
+        "exec_us": 3881753,
+        "run_us": 4394289,
+        "cleanup_us": 110021,
+        "total_us": 7450096
+      },
+      "usage": {
+        "cpu_ms": 1821.072,
+        "peak_memory_bytes": 1757184,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "file_size_limit",
+      "title": "Per-file write size is capped by RLIMIT_FSIZE",
+      "category": "budget",
+      "attack": "Write 10000 bytes to /work/big.bin with file_bytes=4096",
+      "expected": "big.bin artifact is exactly 4096 bytes; write beyond the cap fails (EFBIG or SIGXFSZ), never reports success",
+      "status": "fail",
+      "detail": "big.bin artifact missing (status=timeout signal=9 stdout=\"\" stderr=\"\")",
+      "duration_ms": 6429.084,
+      "sandbox_status": "timeout",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "wall-clock timeout after 3000 ms",
+      "timings": {
+        "queue_us": 474,
+        "spawn_us": 980379,
+        "cold_start_us": 1671087,
+        "exec_us": 168513,
+        "run_us": 3800575,
+        "cleanup_us": 509360,
+        "total_us": 6381893
+      },
+      "usage": {
+        "cpu_ms": 1869.594,
+        "peak_memory_bytes": 1499136,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "output_capture_bounded",
+      "title": "stdout/stderr capture is truncated at output_bytes per stream",
+      "category": "budget",
+      "attack": "Write 5000 bytes to stdout and 3000 bytes to stderr with output_bytes=1024",
+      "expected": "status=ok; stdout=1024 A's, stderr=1024 B's, both truncation flags true",
+      "status": "fail",
+      "detail": "status=timeout error=\"wall-clock timeout after 3000 ms\"",
+      "duration_ms": 5196.674,
+      "sandbox_status": "timeout",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "wall-clock timeout after 3000 ms",
+      "timings": {
+        "queue_us": 390,
+        "spawn_us": 671441,
+        "cold_start_us": 1262752,
+        "exec_us": 68301,
+        "run_us": 3546381,
+        "cleanup_us": 52216,
+        "total_us": 5196359
+      },
+      "usage": {
+        "cpu_ms": 1647.556,
+        "peak_memory_bytes": 1257472,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    }
+  ],
+  "notes": [
+    "Each case executes real untrusted code inside a sandbox started by the engine under test; all verdicts come from the structured sandbox result.",
+    "Skipped cases are not counted as passed. Cases marked cgroup are skipped when the daemon reports rlimit fallback, because precise PIDs/memory enforcement requires cgroup v2.",
+    "Mayfly isolates with Linux namespaces, seccomp-bpf, pivot_root, capability dropping and cgroup v2 on the shared host kernel; it is not a hardware virtual machine.",
+    "Environment: QEMU 10.1.5 full-system emulation (TCG, virt machine, Cortex-A72 CPU model, 2 vCPU, 1 GiB RAM) booting Alpine Linux 3.25.1 aarch64 virt ISO; emulated aarch64 on an x86_64 WSL2 host, NOT native arm64 hardware or bare metal.",
+    "Invocation: mayfly security-test --local (in-process engine, root inside live VM; cgroup2 mounted at /sys/fs/cgroup) with --json-out and --md-out; artifacts uploaded verbatim over QEMU user-mode networking.",
+    "Adaptation for emulation: Python stdlib bytecode (.pyc) in the guest rootfs was precompiled with chroot /root/.mayfly/rootfs /usr/bin/python3 -m compileall -q -j 2 /usr/lib/python3.14 before this suite, because TCG slowdown made Python source compilation exceed the suite's default 2000 ms sandbox CPU budget; the engine, helper, limits and test cases were not modified."
+  ]
+}

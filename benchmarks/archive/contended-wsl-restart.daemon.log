@@ -1,0 +1,25 @@
+downloading Alpine 3.25.1 minirootfs (x86_64)...
+resolving packages (bash, python3...) from APKINDEX...
+downloading 14 packages...
+  + libffi 3.8.3-r0 (0.0 MB)
+  + bash 5.3.9-r2 (0.5 MB)
+  + libexpat 2.11.0-r0 (0.1 MB)
+  + libbz2 1.0.8-r6 (0.0 MB)
+  + libgcc 15.2.0-r9 (0.1 MB)
+  + libncursesw 6.6_p20261114-r0 (0.2 MB)
+  + libpanelw 6.6_p20261114-r0 (0.0 MB)
+  + mpdecimal 4.0.1-r0 (0.1 MB)
+  + ncurses-terminfo-base 6.6_p20261114-r0 (0.0 MB)
+  + libstdc++ 15.2.0-r9 (1.0 MB)
+  + readline 8.3.3-r1 (0.1 MB)
+  + xz-libs 5.8.5-r0 (0.1 MB)
+  + sqlite-libs 3.54.1-r1 (0.9 MB)
+  + python3 3.14.11-r0 (8.6 MB)
+unpacking 14 packages (11.7 MB compressed)...
+rootfs ready at /mnt/host/wsl/mayfly/rootfs (14 packages, Alpine 3.25.1 x86_64)
+mayfly: 2026/12/23 10:01:17.713789 engine=mayfly-ns-seccomp version=0.1.0 rootfs=/mnt/host/wsl/mayfly/rootfs alpine=3.25.1 python3=3.14.11-r0 bash=5.3.9-r2 enforcement=cgroupv2 max_concurrency=512 helper_sha256=3a44b0c00fd0a984002843af71209fc3e59f0ee7775eef6ddb7b2c06fa4686a4
+mayfly: 2026/12/23 10:01:17.786989 warmup bash ok: cold_start=46.28ms total=73.15ms
+mayfly: 2026/12/23 10:01:18.139775 warmup python ok: cold_start=51.95ms total=352.70ms
+mayfly: 2026/12/23 10:01:18.150140 listening on unix:///mnt/host/wsl/mayfly-bench2.sock
+mayfly: 2026/12/23 10:01:18.150157 ready
+mayfly: 2026/12/23 10:02:34.340569 shutdown complete

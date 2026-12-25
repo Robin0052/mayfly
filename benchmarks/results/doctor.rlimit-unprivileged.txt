@@ -1,0 +1,8 @@
+mayfly 0.1.0 doctor (linux/amd64, kernel 6.18.58.1-microsoft-standard-WSL2, WSL2)
+[ok  ] rootfs           /mnt/host/wsl/mv/home/rootfs is ready (Alpine 3.25.1, python3 3.14.11-r0, bash 5.3.9-r2)
+[ok  ] user_namespaces  max_user_namespaces=15460 (unprivileged user namespaces available)
+[ok  ] helper           embedded mayfly-init (amd64) materialized at <home>/bin, sha256=3a44b0c00fd0a984002843af71209fc3e59f0ee7775eef6ddb7b2c06fa4686a4
+[warn] cgroup           rlimit fallback in use: cgroup v2 is not delegated to this user (run as root, set MAYFLY_CGROUP_ROOT/--cgroup-root, or accept rlimit fallback)
+       hint: run as root, point --cgroup-root at a delegated cgroup v2 subtree, or accept weaker aggregate enforcement
+[ok  ] self_test        probe sandbox succeeded: cold_start=5.95 ms, enforcement=rlimit, cgroup=false, total=15.02 ms
+overall: OK with warnings
