@@ -11,6 +11,22 @@ after artifacts are collected.
 **Repository:** [github.com/Robin0052/mayfly](https://github.com/Robin0052/mayfly) ·
 **Release:** [v0.1.0](https://github.com/Robin0052/mayfly/releases/tag/v0.1.0)
 
+## Quickstart (3 commands)
+
+```sh
+make build
+./bin/mayfly run --lang python -e 'print(6 * 7)'
+make bench BENCH_ARGS='--requests 500 --concurrency 500'
+```
+
+Build, run, bench. `make build` needs Linux and Go 1.25 or newer. The first
+`run` auto-bootstraps the pinned Alpine rootfs and prints `42`; `make bench`
+starts its own private daemon and writes fresh reports to
+`benchmarks/results/benchmark.{json,md}` (overwriting the saved snapshot in
+your checkout). Run as root or inside a delegated cgroup v2 subtree for full
+cgroup budgets; without cgroup v2, Mayfly falls back to weaker rlimits. Prebuilt
+static binaries are in the [v0.1.0 release](https://github.com/Robin0052/mayfly/releases/tag/v0.1.0).
+
 - **Engine:** `mayfly-ns-seccomp` — Linux namespaces (user, mount, PID, network,
   IPC, UTS), a read-only Alpine root filesystem via `pivot_root`, dropped
   capabilities + `no_new_privs`, a seccomp-bpf filter, and per-sandbox cgroup v2
@@ -130,12 +146,11 @@ arm64 hardware validation; the zip itself has SHA-256
 `bin/` is ignored by git, so a plain source checkout has no binaries until you
 run `make build` / `make linux-arm64` or extract the release zip.
 
-## Zero-config quickstart
+## Setup and doctor
 
 ```sh
-./bin/mayfly setup                       # bootstrap Alpine 3.25.1 + bash + python3
+./bin/mayfly setup                       # optional: bootstrap Alpine 3.25.1 + bash + python3
 ./bin/mayfly doctor                      # checks rootfs, namespaces, helper, cgroups, probe
-./bin/mayfly run --lang python -e 'print("hello")'
 ./bin/mayfly run --raw -e 'printf "%s\n" "$MAYFLY_CWD"; id -u; hostname'
 ```
 
