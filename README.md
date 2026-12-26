@@ -141,8 +141,8 @@ The zip contains `bin/mayfly` for `linux/amd64` (8,065,184 bytes, SHA-256
 `bin/mayfly-arm64`, cross-compiled for `linux/arm64` (7,536,800 bytes, SHA-256
 `8E08597643223F6B2FEB91CC84CCA86140D0A049CAF7E54767B6F7A042E65C2B`) with
 only the supplementary emulated QEMU TCG validation noted above, not native
-arm64 hardware validation; the zip itself has SHA-256
-`c252bb619cd7971bc9cf701cab14f851c28fd7e3cc872b66229a9424211db9bb`.
+arm64 hardware validation; the zip checksum is published alongside it in
+[`mayfly-v0.1.0.zip.sha256`](https://github.com/Robin0052/mayfly/releases/download/v0.1.0/mayfly-v0.1.0.zip.sha256).
 `bin/` is ignored by git, so a plain source checkout has no binaries until you
 run `make build` / `make linux-arm64` or extract the release zip.
 
