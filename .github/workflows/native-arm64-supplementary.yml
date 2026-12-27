@@ -1,0 +1,99 @@
+name: native-arm64-supplementary
+
+# Supplementary native arm64 validation on a GitHub-hosted ARM64 Linux VM.
+# This is NOT one of the 15 amd64 WSL2 proof artifacts and is NOT bare metal.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Record environment and build native arm64 binary
+        run: |
+          set -euo pipefail
+          mkdir -p native-arm64-out
+          {
+            echo "date_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "github_run_id=${GITHUB_RUN_ID}"
+            echo "github_sha=${GITHUB_SHA}"
+            echo "runner_name=${RUNNER_NAME}"
+            echo "runner_os=${RUNNER_OS}"
+            echo "runner_arch=${RUNNER_ARCH}"
+            echo "--- uname ---"
+            uname -a
+            echo "--- os-release ---"
+            cat /etc/os-release
+            echo "--- lscpu ---"
+            lscpu
+            echo "--- go ---"
+            go version
+            echo "--- cgroup ---"
+            stat -fc %T /sys/fs/cgroup || true
+            findmnt -no FSTYPE,OPTIONS /sys/fs/cgroup || true
+            cat /proc/self/cgroup || true
+            echo "--- binary ---"
+          } > native-arm64-out/environment.txt
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o bin/mayfly-arm64 ./cmd/mayfly
+          file bin/mayfly-arm64 >> native-arm64-out/environment.txt
+          sha256sum bin/mayfly-arm64 | tee native-arm64-out/binary.sha256
+          ./bin/mayfly-arm64 version | tee native-arm64-out/version.txt
+
+      - name: Bootstrap rootfs as root
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="$PWD/.mayfly-home"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 setup 2>&1 | tee native-arm64-out/setup.log
+
+      - name: Run doctor as root
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="$PWD/.mayfly-home"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 doctor --json > native-arm64-out/doctor.json 2> native-arm64-out/doctor.stderr
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 doctor > native-arm64-out/doctor.txt 2>&1
+          cat native-arm64-out/doctor.txt
+
+      - name: Run Python smoke test
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="$PWD/.mayfly-home"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 run --local --lang python -e 'print(6 * 7)' \
+            > native-arm64-out/run-python.json
+          grep -E '^  "(status|exit_code|stdout)"|"(cold_start_us|enforcement)"' native-arm64-out/run-python.json
+
+      - name: Run 43-case security suite as root
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="$PWD/.mayfly-home"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 security-test --local \
+            --json-out "$PWD/native-arm64-out/security-report.json" \
+            --md-out "$PWD/native-arm64-out/security-report.md" \
+            --note "Environment: GitHub-hosted ubuntu-24.04-arm runner (native ARM64 Linux VM, not bare metal, not QEMU)." \
+            --note "Invocation: mayfly security-test --local as root with cgroup v2, from workflow native-arm64-supplementary.yml." \
+            2>&1 | tee native-arm64-out/security.log
+
+      - name: Upload supplementary artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-arm64-supplementary
+          path: native-arm64-out/
+          if-no-files-found: warn
