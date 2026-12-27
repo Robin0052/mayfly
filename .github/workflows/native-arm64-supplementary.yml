@@ -14,10 +14,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: false
@@ -92,8 +92,100 @@ jobs:
 
       - name: Upload supplementary artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: native-arm64-supplementary
           path: native-arm64-out/
+          if-no-files-found: warn
+
+  release-prebuilt-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Download release zip and verify prebuilt arm64 binary
+        run: |
+          set -euo pipefail
+          mkdir -p native-arm64-release-out bin
+          work=/tmp/mayfly-release-prebuilt
+          rm -rf "$work"
+          mkdir -p "$work/extracted"
+          {
+            echo "date_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "github_run_id=${GITHUB_RUN_ID}"
+            echo "github_sha=${GITHUB_SHA}"
+            echo "runner_name=${RUNNER_NAME}"
+            echo "runner_os=${RUNNER_OS}"
+            echo "runner_arch=${RUNNER_ARCH}"
+            echo "release_asset_url=https://github.com/Robin0052/mayfly/releases/download/v0.1.0/mayfly-v0.1.0.zip"
+            echo "expected_binary_sha256=8e08597643223f6b2feb91cc84cca86140d0a049caf7e54767b6f7a042e65c2b"
+            echo "--- uname ---"
+            uname -a
+            echo "--- os-release ---"
+            cat /etc/os-release
+            echo "--- lscpu ---"
+            lscpu
+            echo "--- cgroup ---"
+            stat -fc %T /sys/fs/cgroup || true
+            findmnt -no FSTYPE,OPTIONS /sys/fs/cgroup || true
+            cat /proc/self/cgroup || true
+            echo "--- release binary ---"
+          } > native-arm64-release-out/environment.txt
+          curl -fsSL -o "$work/mayfly-v0.1.0.zip" \
+            "https://github.com/Robin0052/mayfly/releases/download/v0.1.0/mayfly-v0.1.0.zip"
+          unzip -q "$work/mayfly-v0.1.0.zip" \
+            "mayfly-v0.1.0/bin/mayfly-arm64" -d "$work/extracted"
+          install -m 0755 "$work/extracted/mayfly-v0.1.0/bin/mayfly-arm64" bin/mayfly-arm64
+          echo "8e08597643223f6b2feb91cc84cca86140d0a049caf7e54767b6f7a042e65c2b  bin/mayfly-arm64" \
+            | sha256sum -c - | tee native-arm64-release-out/binary.sha256
+          file bin/mayfly-arm64 >> native-arm64-release-out/environment.txt
+          ./bin/mayfly-arm64 version | tee native-arm64-release-out/version.txt
+
+      - name: Bootstrap rootfs as root (release-prebuilt)
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="/tmp/mayfly-home-release"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 setup 2>&1 | tee native-arm64-release-out/setup.log
+
+      - name: Run doctor as root (release-prebuilt)
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="/tmp/mayfly-home-release"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 doctor --json > native-arm64-release-out/doctor.json 2> native-arm64-release-out/doctor.stderr
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 doctor > native-arm64-release-out/doctor.txt 2>&1
+          cat native-arm64-release-out/doctor.txt
+
+      - name: Run Python smoke test (release-prebuilt)
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="/tmp/mayfly-home-release"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 run --local --lang python -e 'print(6 * 7)' \
+            > native-arm64-release-out/run-python.json
+          grep -E '^  "(status|exit_code|stdout)"|"(cold_start_us|enforcement)"' native-arm64-release-out/run-python.json
+
+      - name: Run 43-case security suite as root (release-prebuilt)
+        run: |
+          set -euo pipefail
+          export MAYFLY_HOME="/tmp/mayfly-home-release"
+          sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
+            ./bin/mayfly-arm64 security-test --local \
+            --json-out "$PWD/native-arm64-release-out/security-report.json" \
+            --md-out "$PWD/native-arm64-release-out/security-report.md" \
+            --note "Environment: GitHub-hosted ubuntu-24.04-arm runner (native ARM64 Linux VM, not bare metal, not QEMU)." \
+            --note "Binary: release-prebuilt bin/mayfly-arm64 extracted from v0.1.0 release zip (SHA-256 8e08597643223f6b2feb91cc84cca86140d0a049caf7e54767b6f7a042e65c2b), not the CI-built binary." \
+            --note "Invocation: mayfly security-test --local as root with cgroup v2, from workflow native-arm64-supplementary.yml job release-prebuilt-arm64." \
+            2>&1 | tee native-arm64-release-out/security.log
+
+      - name: Upload release-prebuilt artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-arm64-release-prebuilt
+          path: native-arm64-release-out/
           if-no-files-found: warn
