@@ -578,6 +578,25 @@ the probe sandbox: it fell back to rlimit`, a containment hint, probe
 `enforcement=rlimit`, `cgroup=false`, and `overall: OK with warnings` (exact
 output in [PROOF.md](PROOF.md#6-doctor-output)).
 
+A separate supplementary native-`arm64` check (not one of the 15 proof
+artifacts, not counted among the four reports above, and not bare-metal
+validation) is recorded in
+[`benchmarks/native-arm64/`](../benchmarks/native-arm64/README.md). Workflow
+run 52029399800 at commit `ec25e35` built the arm64 binary with Go `go1.25.14`
+and ran as root with cgroup v2 on a GitHub-hosted `ubuntu-24.04-arm` runner
+(native ARM64 Linux VM, ARM Neoverse-N2, 4 CPUs, Ubuntu 24.04.5 LTS, kernel
+`7.0.0-1020-azure`; not bare metal, not QEMU): `setup` succeeded, `doctor`
+passed all five checks with `enforcement: cgroupv2`, a Python sandbox returned
+`42` with `enforcement: cgroupv2`, and the standard 43-case in-process suite
+(scale 1, no `--emulation-scale`) **passed 43/43** at `2026-12-27T00:08:50Z`
+with 0 failed, 0 skipped and 20 SIGSYS seccomp kills. The report notes
+explicitly state the native ARM64 VM / not bare metal / not QEMU environment.
+This is one supplementary VM run, not a performance benchmark, with no
+native-arm64 latency or throughput claims; its CI-built binary (SHA-256
+`276d02c5b3327d795d52b9797ce278344d283efd8007d95504072de4e96fc5e0`) is not
+the release zip's cross-compiled `bin/mayfly-arm64` (SHA-256
+`8E08597643223F6B2FEB91CC84CCA86140D0A049CAF7E54767B6F7A042E65C2B`).
+
 Two separate supplementary checks of the `arm64` build under QEMU full-system
 TCG emulation (neither is a proof artifact, neither is counted among the four
 reports above, and neither is native `arm64` or bare-metal validation) are
@@ -682,7 +701,13 @@ To reproduce the proof runs and compare environments, see
    skipped by design) and the delegated-cgroup path with the engine in a child
    leaf (43 passed, 0 failed, 0 skipped; `enforcement: cgroupv2`); reports are
    in [`benchmarks/results/`](../benchmarks/results/). Native bare-metal Linux
-   and native `arm64` hardware remain unvalidated by saved proof artifacts.
+   remains unvalidated by saved proof artifacts. Native `arm64` has one
+   supplementary functional run on a GitHub-hosted ARM64 Linux VM (not bare
+   metal, not QEMU, not a benchmark) in
+   [`benchmarks/native-arm64/`](../benchmarks/native-arm64/README.md):
+   `setup`, `doctor`, a Python sandbox and the standard 43/43 in-process suite
+   passed as root with cgroup v2 using a CI-built binary; no native-arm64
+   performance claim is made, and this is not one of the 15 proof artifacts.
    Supplementary QEMU TCG checks (not proof artifacts, emulated, not native or
    bare metal) are recorded in
    [`benchmarks/emulated-arm64/`](../benchmarks/emulated-arm64/README.md): the

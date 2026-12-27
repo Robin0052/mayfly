@@ -38,12 +38,16 @@ static binaries are in the [v0.1.0 release](https://github.com/Robin0052/mayfly/
   (daemon API, in-process, unprivileged inside a delegated cgroup v2 subtree,
   and unprivileged rlimit fallback), and the `doctor` outputs for those
   environments. How to read and reproduce them: [docs/PROOF.md](docs/PROOF.md).
-  Separate, clearly labeled emulated-`arm64` checks under QEMU TCG (not proof
-  artifacts and not native arm64) are in
-  [benchmarks/emulated-arm64/](benchmarks/emulated-arm64/README.md): the
+  Separate, clearly labeled supplementary `arm64` checks (not proof artifacts)
+  are recorded in two places: native `arm64` on a GitHub-hosted ARM64 Linux VM
+  (not bare metal and not a benchmark; `setup`, `doctor`, a Python smoke test
+  and the standard 43/43 security suite passed) in
+  [benchmarks/native-arm64/](benchmarks/native-arm64/README.md); and emulated
+  `arm64` under QEMU TCG in
+  [benchmarks/emulated-arm64/](benchmarks/emulated-arm64/README.md) (the
   unmodified suite failed 2/43 there on default timing, while an explicitly
   non-standard `--emulation-scale=15` timing-adapted run passed 43/43 as
-  supplementary emulation evidence.
+  supplementary emulation evidence).
 
 ## Status at a glance
 
@@ -59,7 +63,11 @@ and the 15 proof artifacts were not regenerated (see
 43/43 root security runs used root with cgroup v2 active. Two supplementary
 runs used unprivileged uid 65534: one without a delegated cgroup (`enforcement: rlimit`, 2 cgroup-only
 cases skipped) and one inside a root-delegated cgroup v2 subtree
-(`enforcement: cgroupv2`, 43/43, 0 skipped).
+(`enforcement: cgroupv2`, 43/43, 0 skipped). A separate supplementary native
+`arm64` run on a GitHub-hosted ARM64 Linux VM (not bare metal, not a
+performance benchmark) passed `setup`, `doctor`, a Python smoke test and the
+standard 43/43 security suite; see
+[benchmarks/native-arm64/](benchmarks/native-arm64/README.md).
 
 | Proof | Result | Headline |
 |---|---|---|
@@ -139,9 +147,15 @@ provides
 The zip contains `bin/mayfly` for `linux/amd64` (8,065,184 bytes, SHA-256
 `3819B154BFACB07BD7659A65A960D5973F4479D90EC99177D8E843C02168A344`) and
 `bin/mayfly-arm64`, cross-compiled for `linux/arm64` (7,536,800 bytes, SHA-256
-`8E08597643223F6B2FEB91CC84CCA86140D0A049CAF7E54767B6F7A042E65C2B`) with
-only the supplementary emulated QEMU TCG validation noted above, not native
-arm64 hardware validation; the zip checksum is published alongside it in
+`8E08597643223F6B2FEB91CC84CCA86140D0A049CAF7E54767B6F7A042E65C2B`); that
+prebuilt arm64 binary itself has been exercised only in the supplementary
+emulated QEMU TCG checks noted above. A separate CI-built arm64 binary from
+commit `ec25e35` (`bin/mayfly-arm64` built with Go `go1.25.14`, SHA-256
+`276d02c5b3327d795d52b9797ce278344d283efd8007d95504072de4e96fc5e0`) passed a
+supplementary native-arm64 run on a GitHub-hosted ARM64 Linux VM (not bare
+metal, not a performance benchmark); see
+[benchmarks/native-arm64/](benchmarks/native-arm64/README.md). The zip checksum
+is published alongside it in
 [`mayfly-v0.1.0.zip.sha256`](https://github.com/Robin0052/mayfly/releases/download/v0.1.0/mayfly-v0.1.0.zip.sha256).
 `bin/` is ignored by git, so a plain source checkout has no binaries until you
 run `make build` / `make linux-arm64` or extract the release zip.
@@ -538,8 +552,18 @@ report, while the current `benchmark.json` shows `18.133` s.
   bare metal. Supplementary unprivileged runs cover the rlimit-fallback path
   (41 passed, 2 skipped by design) and a root-delegated cgroup v2 subtree with
   the engine running in a child leaf (43 passed, 0 skipped). Native bare-metal
-  Linux and native `arm64` hardware remain unvalidated by saved proof artifacts;
-  arm64 helpers are built and embedded but the 15 proof artifacts are amd64.
+  Linux remains unvalidated by any saved artifacts, and the 15 proof artifacts
+  are all amd64 WSL2 reports. Native `arm64` has supplementary validation
+  outside the proof artifacts in
+  [benchmarks/native-arm64/](benchmarks/native-arm64/README.md): workflow run
+  52029399800 at commit `ec25e35` executed a CI-built arm64 binary (SHA-256
+  `276d02c5b3327d795d52b9797ce278344d283efd8007d95504072de4e96fc5e0`) as root
+  with cgroup v2 on a GitHub-hosted `ubuntu-24.04-arm` runner (native ARM64
+  Linux VM, not bare metal, not QEMU); `setup`, `doctor` (5/5 checks), a Python
+  smoke test (`42`, `enforcement: cgroupv2`) and the standard 43-case suite
+  (43/43, 0 failed, 0 skipped, 20 SIGSYS kills) passed. That is one VM run with
+  no native-arm64 performance claims, and its binary differs in hash from the
+  release zip's cross-compiled `bin/mayfly-arm64` (built with Go `go1.27.5`).
   Separate supplementary QEMU TCG checks of the arm64 binary and helper (not
   proof artifacts; emulated, not native or bare metal) are recorded in
   [benchmarks/emulated-arm64/](benchmarks/emulated-arm64/README.md): on the

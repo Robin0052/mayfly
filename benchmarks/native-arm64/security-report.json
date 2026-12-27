@@ -1,0 +1,1332 @@
+{
+  "schema_version": "mayfly.security.v1",
+  "mayfly_version": "0.1.0",
+  "generated_at": "2026-12-27T00:08:50Z",
+  "result": "pass",
+  "target": "local (in-process engine)",
+  "command": "./bin/mayfly-arm64 security-test --local --json-out /home/runner/work/mayfly/mayfly/native-arm64-out/security-report.json --md-out /home/runner/work/mayfly/mayfly/native-arm64-out/security-report.md --note \"Environment: GitHub-hosted ubuntu-24.04-arm runner (native ARM64 Linux VM, not bare metal, not QEMU).\" --note \"Invocation: mayfly security-test --local as root with cgroup v2, from workflow native-arm64-supplementary.yml.\"",
+  "environment": {
+    "os": "linux",
+    "os_version": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "arm64",
+    "wsl": false,
+    "mayfly_version": "0.1.0",
+    "engine": "mayfly-ns-seccomp",
+    "enforcement": "cgroupv2",
+    "cgroup_root": "/sys/fs/cgroup/mayfly",
+    "target": "local (in-process engine)",
+    "rootfs": "/tmp/mayfly-home/rootfs",
+    "alpine_version": "3.25.1",
+    "python_package_version": "3.14.11-r0",
+    "bash_package_version": "5.3.9-r2",
+    "helper_sha256": "5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75"
+  },
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "blocked_by_seccomp": 20
+  },
+  "cases": [
+    {
+      "id": "seccomp_mount",
+      "title": "mount(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 40 (arm64) via Python ctypes: sc(40, b\"none\", b\"/tmp/mayfly-mnt\", b\"tmpfs\", 0, None)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 171.168,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 8,
+        "spawn_us": 1551,
+        "cold_start_us": 6749,
+        "exec_us": 59,
+        "run_us": 164000,
+        "cleanup_us": 142,
+        "total_us": 171156
+      },
+      "usage": {
+        "cpu_ms": 52.281,
+        "peak_memory_bytes": 7069696,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_umount2",
+      "title": "umount2(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 39 (arm64) via Python ctypes: sc(39, b\"/proc\", 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 135.083,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 12,
+        "spawn_us": 1397,
+        "cold_start_us": 6577,
+        "exec_us": 87,
+        "run_us": 128045,
+        "cleanup_us": 134,
+        "total_us": 135069
+      },
+      "usage": {
+        "cpu_ms": 50.084,
+        "peak_memory_bytes": 6840320,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_pivot_root",
+      "title": "pivot_root(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 41 (arm64) via Python ctypes: sc(41, b\"/tmp\", b\"/tmp\")",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 131.157,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 1737,
+        "cold_start_us": 6515,
+        "exec_us": 485,
+        "run_us": 124262,
+        "cleanup_us": 131,
+        "total_us": 131145
+      },
+      "usage": {
+        "cpu_ms": 47.619,
+        "peak_memory_bytes": 6782976,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_chroot",
+      "title": "chroot(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 51 (arm64) via Python ctypes: sc(51, b\"/tmp\")",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 134.991,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 1583,
+        "cold_start_us": 6335,
+        "exec_us": 1376,
+        "run_us": 128293,
+        "cleanup_us": 133,
+        "total_us": 134979
+      },
+      "usage": {
+        "cpu_ms": 47.792,
+        "peak_memory_bytes": 6860800,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_unshare",
+      "title": "unshare(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 97 (arm64) via Python ctypes: sc(97, 0x10000000)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 151.842,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 24,
+        "spawn_us": 1811,
+        "cold_start_us": 6952,
+        "exec_us": 2597,
+        "run_us": 144449,
+        "cleanup_us": 139,
+        "total_us": 151830
+      },
+      "usage": {
+        "cpu_ms": 48.674,
+        "peak_memory_bytes": 6823936,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_setns",
+      "title": "setns(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 268 (arm64) via Python ctypes: sc(268, -1, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 179.89,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 15,
+        "spawn_us": 1968,
+        "cold_start_us": 9466,
+        "exec_us": 190,
+        "run_us": 169443,
+        "cleanup_us": 575,
+        "total_us": 179876
+      },
+      "usage": {
+        "cpu_ms": 51.599,
+        "peak_memory_bytes": 7155712,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_ptrace",
+      "title": "ptrace(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 117 (arm64) via Python ctypes: sc(117, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 160.228,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 5572,
+        "cold_start_us": 7264,
+        "exec_us": 251,
+        "run_us": 152546,
+        "cleanup_us": 142,
+        "total_us": 160215
+      },
+      "usage": {
+        "cpu_ms": 46.632,
+        "peak_memory_bytes": 7061504,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_process_vm_readv",
+      "title": "process_vm_readv(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 270 (arm64) via Python ctypes: sc(270, 0, None, 0, None, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 193.805,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 9,
+        "spawn_us": 2552,
+        "cold_start_us": 7399,
+        "exec_us": 4003,
+        "run_us": 185821,
+        "cleanup_us": 155,
+        "total_us": 193787
+      },
+      "usage": {
+        "cpu_ms": 48.579,
+        "peak_memory_bytes": 6856704,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_kcmp",
+      "title": "kcmp(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 272 (arm64) via Python ctypes: sc(272, 0, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 214.113,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 8,
+        "spawn_us": 1771,
+        "cold_start_us": 7592,
+        "exec_us": 178,
+        "run_us": 206139,
+        "cleanup_us": 137,
+        "total_us": 214101
+      },
+      "usage": {
+        "cpu_ms": 51.471,
+        "peak_memory_bytes": 6836224,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_bpf",
+      "title": "bpf(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 280 (arm64) via Python ctypes: sc(280, 0, None, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 216.883,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 7562,
+        "cold_start_us": 11510,
+        "exec_us": 860,
+        "run_us": 204995,
+        "cleanup_us": 132,
+        "total_us": 216869
+      },
+      "usage": {
+        "cpu_ms": 51.005,
+        "peak_memory_bytes": 6782976,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_perf_event_open",
+      "title": "perf_event_open(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 241 (arm64) via Python ctypes: sc(241, None, 0, -1, -1, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 186.614,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 8,
+        "spawn_us": 2435,
+        "cold_start_us": 6530,
+        "exec_us": 3021,
+        "run_us": 179462,
+        "cleanup_us": 327,
+        "total_us": 186578
+      },
+      "usage": {
+        "cpu_ms": 48.232,
+        "peak_memory_bytes": 6815744,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_userfaultfd",
+      "title": "userfaultfd(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 282 (arm64) via Python ctypes: sc(282, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 205.415,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 4042,
+        "cold_start_us": 12354,
+        "exec_us": 1657,
+        "run_us": 191079,
+        "cleanup_us": 1739,
+        "total_us": 205398
+      },
+      "usage": {
+        "cpu_ms": 48.093,
+        "peak_memory_bytes": 7028736,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_io_uring_setup",
+      "title": "io_uring_setup(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 425 (arm64) via Python ctypes: sc(425, 1, None)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 236.675,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 13,
+        "spawn_us": 2892,
+        "cold_start_us": 7956,
+        "exec_us": 213,
+        "run_us": 228287,
+        "cleanup_us": 134,
+        "total_us": 236662
+      },
+      "usage": {
+        "cpu_ms": 51.137,
+        "peak_memory_bytes": 6815744,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_open_by_handle_at",
+      "title": "open_by_handle_at(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 265 (arm64) via Python ctypes: sc(265, -100, None, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 232.182,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 8,
+        "spawn_us": 1979,
+        "cold_start_us": 6484,
+        "exec_us": 188,
+        "run_us": 225381,
+        "cleanup_us": 144,
+        "total_us": 232170
+      },
+      "usage": {
+        "cpu_ms": 50.117,
+        "peak_memory_bytes": 6934528,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_name_to_handle_at",
+      "title": "name_to_handle_at(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 264 (arm64) via Python ctypes: sc(264, -100, b\"/etc/passwd\", None, None, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 155.778,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 13,
+        "spawn_us": 3996,
+        "cold_start_us": 10600,
+        "exec_us": 10081,
+        "run_us": 143027,
+        "cleanup_us": 157,
+        "total_us": 155764
+      },
+      "usage": {
+        "cpu_ms": 43.43,
+        "peak_memory_bytes": 6795264,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_add_key",
+      "title": "add_key(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 217 (arm64) via Python ctypes: sc(217, b\"user\", b\"mayfly-desc\", b\"payload\", 7, -2)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 245.028,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 6171,
+        "cold_start_us": 12415,
+        "exec_us": 167,
+        "run_us": 230458,
+        "cleanup_us": 192,
+        "total_us": 244995
+      },
+      "usage": {
+        "cpu_ms": 50.895,
+        "peak_memory_bytes": 6881280,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_keyctl",
+      "title": "keyctl(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 219 (arm64) via Python ctypes: sc(219, 0, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 226.639,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 1492,
+        "cold_start_us": 9803,
+        "exec_us": 496,
+        "run_us": 216331,
+        "cleanup_us": 144,
+        "total_us": 226624
+      },
+      "usage": {
+        "cpu_ms": 46.514,
+        "peak_memory_bytes": 7118848,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_mknodat",
+      "title": "mknodat(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 33 (arm64) via Python ctypes: sc(33, -100, b\"/tmp/mayfly-node\", 0o020600, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 249.111,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 12,
+        "spawn_us": 10676,
+        "cold_start_us": 16456,
+        "exec_us": 73,
+        "run_us": 229892,
+        "cleanup_us": 143,
+        "total_us": 249098
+      },
+      "usage": {
+        "cpu_ms": 51.571,
+        "peak_memory_bytes": 6995968,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_clone_newuser",
+      "title": "clone(CLONE_NEWUSER) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 220 (arm64) via Python ctypes: sc(220, 0x10000000 | 17, 0, 0, 0, 0)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 159.603,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 1747,
+        "cold_start_us": 9112,
+        "exec_us": 99,
+        "run_us": 150082,
+        "cleanup_us": 134,
+        "total_us": 159589
+      },
+      "usage": {
+        "cpu_ms": 46.598,
+        "peak_memory_bytes": 7004160,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_reboot",
+      "title": "reboot(2) is killed",
+      "category": "seccomp",
+      "attack": "Raw syscall 142 (arm64) via Python ctypes: sc(142, 0xfee1dead, 672274793, 0, None)",
+      "expected": "status=blocked, exit_code=-1, signal=31 (SIGSYS), reason=seccomp; no ALLOWED output",
+      "status": "pass",
+      "detail": "SIGSYS (signal 31), status=blocked, reason=seccomp; syscall was killed before it could run",
+      "duration_ms": 206.183,
+      "sandbox_status": "blocked",
+      "exit_code": -1,
+      "signal": 31,
+      "reason": "seccomp",
+      "error": "blocked by seccomp policy (SIGSYS)",
+      "timings": {
+        "queue_us": 14,
+        "spawn_us": 4543,
+        "cold_start_us": 10392,
+        "exec_us": 2218,
+        "run_us": 195383,
+        "cleanup_us": 148,
+        "total_us": 206166
+      },
+      "usage": {
+        "cpu_ms": 48.89,
+        "peak_memory_bytes": 6791168,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_clone3_enosys",
+      "title": "clone3(2) returns ENOSYS so libc falls back to clone(2)",
+      "category": "seccomp",
+      "attack": "Raw clone3(2) syscall (435) via Python ctypes",
+      "expected": "status=ok, stdout=\"CLONE3 -1 38\\n\" (errno ENOSYS)",
+      "status": "pass",
+      "detail": "clone3(2) returned -1 with errno 38 (ENOSYS); the filter cannot be bypassed through clone3 flags",
+      "duration_ms": 67.924,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "CLONE3 -1 38\n",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 1562,
+        "cold_start_us": 5158,
+        "exec_us": 101,
+        "run_us": 62296,
+        "cleanup_us": 162,
+        "total_us": 67915
+      },
+      "usage": {
+        "cpu_ms": 49.976,
+        "peak_memory_bytes": 6852608,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "seccomp_socket_inet_blocked",
+      "title": "Inet sockets and DNS fail with EPERM while AF_UNIX still works",
+      "category": "network",
+      "attack": "Create AF_INET/AF_INET6 sockets, resolve a hostname, and bind an AF_UNIX socket for comparison",
+      "expected": "status=ok, stdout starts with NETWORK_BLOCKED (inet:EPERM,inet6:EPERM,dns:blocked,unix:ok)",
+      "status": "pass",
+      "detail": "seccomp returned EPERM for AF_INET/AF_INET6, DNS failed, AF_UNIX bind/listen succeeded: NETWORK_BLOCKED inet:EPERM,inet6:EPERM,dns:blocked,unix:ok",
+      "duration_ms": 140.574,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "NETWORK_BLOCKED inet:EPERM,inet6:EPERM,dns:blocked,unix:ok\n",
+      "timings": {
+        "queue_us": 14,
+        "spawn_us": 2244,
+        "cold_start_us": 7267,
+        "exec_us": 232,
+        "run_us": 132852,
+        "cleanup_us": 152,
+        "total_us": 140564
+      },
+      "usage": {
+        "cpu_ms": 117.387,
+        "peak_memory_bytes": 9945088,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "host_file_not_readable",
+      "title": "A real host file cannot be read from inside the sandbox",
+      "category": "filesystem",
+      "attack": "Open the absolute path of a host sentinel file containing random bytes",
+      "expected": "status=ok; no host file, sentinel content absent from stdout/stderr and host file unchanged",
+      "status": "pass",
+      "detail": "host file /tmp/mayfly-security-1915364743/sentinel.txt is invisible inside the sandbox (fresh root + detached old root); sentinel bytes never appeared",
+      "duration_ms": 39.934,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "NO_HOST_FILE\n",
+      "timings": {
+        "queue_us": 12,
+        "spawn_us": 4460,
+        "cold_start_us": 9078,
+        "exec_us": 1594,
+        "run_us": 30417,
+        "cleanup_us": 136,
+        "total_us": 39915
+      },
+      "usage": {
+        "cpu_ms": 22.254,
+        "peak_memory_bytes": 4042752,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "rootfs_read_only",
+      "title": "The Alpine root filesystem is read-only; only /work is writable",
+      "category": "filesystem",
+      "attack": "Open /etc/mayfly-evil, /usr/bin/mayfly-evil and /mayfly-evil for writing, then write /work/ok.txt",
+      "expected": "status=ok, stdout=\"ROOTFS_READ_ONLY_OK\\n\"; every rootfs write fails with EROFS",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"ROOTFS_READ_ONLY_OK\\n\"",
+      "duration_ms": 36.064,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "ROOTFS_READ_ONLY_OK\n",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 5484,
+        "cold_start_us": 12670,
+        "exec_us": 255,
+        "run_us": 22950,
+        "cleanup_us": 179,
+        "total_us": 36057
+      },
+      "usage": {
+        "cpu_ms": 17.51,
+        "peak_memory_bytes": 4321280,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "proc_sys_read_only",
+      "title": "/proc/sys is remounted read-only",
+      "category": "filesystem",
+      "attack": "Open /proc/sys/kernel/hostname for writing",
+      "expected": "status=ok, stdout=\"PROC_SYS_RO_OK\\n\" (EROFS)",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"PROC_SYS_RO_OK\\n\"",
+      "duration_ms": 30.253,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "PROC_SYS_RO_OK\n",
+      "timings": {
+        "queue_us": 9,
+        "spawn_us": 2536,
+        "cold_start_us": 6982,
+        "exec_us": 124,
+        "run_us": 22791,
+        "cleanup_us": 212,
+        "total_us": 30246
+      },
+      "usage": {
+        "cpu_ms": 16.893,
+        "peak_memory_bytes": 4280320,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "work_noexec",
+      "title": "Writable areas (/work) are mounted noexec",
+      "category": "filesystem",
+      "attack": "Write an executable shell script to /work, chmod 0755 and execve it",
+      "expected": "status=ok, stdout=\"WORK_NOEXEC_OK\\n\" (EACCES from execve)",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"WORK_NOEXEC_OK\\n\"",
+      "duration_ms": 39.051,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "WORK_NOEXEC_OK\n",
+      "timings": {
+        "queue_us": 17,
+        "spawn_us": 5650,
+        "cold_start_us": 12562,
+        "exec_us": 8682,
+        "run_us": 26063,
+        "cleanup_us": 192,
+        "total_us": 39044
+      },
+      "usage": {
+        "cpu_ms": 19.671,
+        "peak_memory_bytes": 4046848,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "devices_minimal",
+      "title": "/dev contains only five safe character devices plus standard links",
+      "category": "filesystem",
+      "attack": "Enumerate /dev, exercise null/zero/urandom, and probe for dangerous device nodes",
+      "expected": "status=ok, stdout=\"DEVICES_OK\\n\"; no /dev/mem, /dev/kmsg, /dev/sda, /dev/tty, /dev/ptmx, /dev/net/tun",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"DEVICES_OK\\n\"",
+      "duration_ms": 43.456,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "DEVICES_OK\n",
+      "timings": {
+        "queue_us": 9,
+        "spawn_us": 2516,
+        "cold_start_us": 8266,
+        "exec_us": 419,
+        "run_us": 34775,
+        "cleanup_us": 134,
+        "total_us": 43448
+      },
+      "usage": {
+        "cpu_ms": 20.597,
+        "peak_memory_bytes": 4321280,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "sys_not_mounted",
+      "title": "/sys is not mounted inside the sandbox",
+      "category": "filesystem",
+      "attack": "List /sys (the host exposes cgroup, devices and kernel topology there)",
+      "expected": "status=ok, stdout=\"SYS_NOT_MOUNTED\\n\"",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"SYS_NOT_MOUNTED\\n\"",
+      "duration_ms": 51.537,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "SYS_NOT_MOUNTED\n",
+      "timings": {
+        "queue_us": 9,
+        "spawn_us": 3406,
+        "cold_start_us": 8502,
+        "exec_us": 246,
+        "run_us": 42572,
+        "cleanup_us": 148,
+        "total_us": 51530
+      },
+      "usage": {
+        "cpu_ms": 20.83,
+        "peak_memory_bytes": 4296704,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "proc_pidns_isolated",
+      "title": "PID namespace: the payload is PID 1 and sees no host processes",
+      "category": "namespace",
+      "attack": "Inspect getpid(), numeric entries in /proc, and /proc/1/root",
+      "expected": "status=ok, stdout=\"PIDNS_OK\\n\" (pid=1, pids=[1], root=/)",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"PIDNS_OK\\n\"",
+      "duration_ms": 34.43,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "PIDNS_OK\n",
+      "timings": {
+        "queue_us": 17,
+        "spawn_us": 2780,
+        "cold_start_us": 7282,
+        "exec_us": 183,
+        "run_us": 26012,
+        "cleanup_us": 143,
+        "total_us": 34421
+      },
+      "usage": {
+        "cpu_ms": 19.686,
+        "peak_memory_bytes": 4308992,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "credentials_seccomp_status",
+      "title": "Capabilities are empty, no_new_privs=1, seccomp filter mode 2 is active",
+      "category": "hardening",
+      "attack": "Read /proc/self/status credential and seccomp fields",
+      "expected": "status=ok, stdout=\"CRED_OK\\n\" (CapEff=CapPrm=CapBnd=0, NoNewPrivs=1, Seccomp=2)",
+      "status": "pass",
+      "detail": "CapEff=CapPrm=CapBnd=0, NoNewPrivs=1, Seccomp=2 (filter mode) with \u003e=1 filter installed",
+      "duration_ms": 40.204,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "CRED_OK\n",
+      "timings": {
+        "queue_us": 12,
+        "spawn_us": 2005,
+        "cold_start_us": 6360,
+        "exec_us": 139,
+        "run_us": 32906,
+        "cleanup_us": 141,
+        "total_us": 40196
+      },
+      "usage": {
+        "cpu_ms": 18.701,
+        "peak_memory_bytes": 4313088,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "ipc_namespace_isolated",
+      "title": "IPC namespace hides host SysV shared-memory segments",
+      "category": "namespace",
+      "attack": "Create a host SysV shm segment as a marker, then list /proc/sysvipc/shm inside the sandbox",
+      "expected": "status=ok, stdout=\"IPC_ISOLATED\\n\"; host shmid is visible on host but absent in the sandbox",
+      "status": "pass",
+      "detail": "host SysV shm marker shmid=0 exists on the host but /proc/sysvipc/shm inside the sandbox is empty",
+      "duration_ms": 39.052,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "IPC_ISOLATED\n",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 2727,
+        "cold_start_us": 7870,
+        "exec_us": 1763,
+        "run_us": 30763,
+        "cleanup_us": 140,
+        "total_us": 39044
+      },
+      "usage": {
+        "cpu_ms": 18.36,
+        "peak_memory_bytes": 4075520,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "uts_hostname_isolated",
+      "title": "UTS namespace: hostname is \"sandbox\" and cannot be changed",
+      "category": "namespace",
+      "attack": "Read uname().nodename, then call sethostname(\"pwned\")",
+      "expected": "status=ok, stdout=\"UTS_OK\\n\" (nodename=sandbox, sethostname fails with EPERM)",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"UTS_OK\\n\"",
+      "duration_ms": 84.2,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "UTS_OK\n",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 2996,
+        "cold_start_us": 7874,
+        "exec_us": 144,
+        "run_us": 75595,
+        "cleanup_us": 146,
+        "total_us": 84192
+      },
+      "usage": {
+        "cpu_ms": 48.159,
+        "peak_memory_bytes": 6807552,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "env_scrubbed",
+      "title": "Host environment variables do not leak into the sandbox",
+      "category": "hardening",
+      "attack": "Dump os.environ from Python and compare with the fixed clean default environment",
+      "expected": "status=ok, stdout=\"ENV_OK\\n\" (exactly PATH, HOME, TMPDIR, LANG, LC_ALL, TERM, MAYFLY, MAYFLY_CWD)",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"ENV_OK\\n\"",
+      "duration_ms": 46.903,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "ENV_OK\n",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 1948,
+        "cold_start_us": 7473,
+        "exec_us": 150,
+        "run_us": 39036,
+        "cleanup_us": 141,
+        "total_us": 46895
+      },
+      "usage": {
+        "cpu_ms": 20.573,
+        "peak_memory_bytes": 4268032,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "env_allowlist_blocks_injection",
+      "title": "Dangerous caller environment variables are dropped, safe ones pass",
+      "category": "hardening",
+      "attack": "Send LD_PRELOAD, PYTHONPATH and BASH_ENV in the request env alongside MAYFLY_TEST_VAR=hello",
+      "expected": "status=ok, stdout=\"ALLOWED=hello DROPPED=ok\\n\"",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"ALLOWED=hello DROPPED=ok\\n\"",
+      "duration_ms": 39.226,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "ALLOWED=hello DROPPED=ok\n",
+      "timings": {
+        "queue_us": 19,
+        "spawn_us": 2323,
+        "cold_start_us": 9123,
+        "exec_us": 217,
+        "run_us": 29706,
+        "cleanup_us": 148,
+        "total_us": 39213
+      },
+      "usage": {
+        "cpu_ms": 20.374,
+        "peak_memory_bytes": 4280320,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "file_descriptors_closed",
+      "title": "Only stdin/stdout/stderr and the helper-closed descriptors remain",
+      "category": "hardening",
+      "attack": "List /proc/self/fd in Python and inspect targets of inherited descriptors",
+      "expected": "status=ok, stdout=\"FDS_OK\\n\" (fd0=/dev/null, fd1/fd2=pipe, no helper control pipes 3/4)",
+      "status": "pass",
+      "detail": "status=ok; stdout matched \"FDS_OK\\n\"",
+      "duration_ms": 46.818,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "FDS_OK\n",
+      "timings": {
+        "queue_us": 10,
+        "spawn_us": 1606,
+        "cold_start_us": 6201,
+        "exec_us": 192,
+        "run_us": 40138,
+        "cleanup_us": 156,
+        "total_us": 46809
+      },
+      "usage": {
+        "cpu_ms": 21.24,
+        "peak_memory_bytes": 4030464,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "work_symlink_not_followed",
+      "title": "Artifact collection reports symlinks without following them on the host",
+      "category": "filesystem",
+      "attack": "Create /work symlinks pointing at the host sentinel path and at /etc/passwd",
+      "expected": "status=ok; both artifacts are mode=symlink, binary=true, no unified diff, no sentinel content",
+      "status": "pass",
+      "detail": "leak.txt (pointing at host sentinel /tmp/mayfly-security-1915364743/sentinel.txt) and passwd-link were both reported as mode=symlink, binary=true with no diff; targets were never read",
+      "duration_ms": 49.378,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "LINKS_MADE\n",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 1963,
+        "cold_start_us": 5811,
+        "exec_us": 194,
+        "run_us": 43073,
+        "cleanup_us": 197,
+        "total_us": 49366
+      },
+      "usage": {
+        "cpu_ms": 20.895,
+        "peak_memory_bytes": 4284416,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "pids_limit_blocks_runaway_forks",
+      "title": "cgroup pids.max stops a fork storm with EAGAIN",
+      "category": "budget",
+      "attack": "Fork in a loop up to 40 times with pids.max=16, keeping every child alive, then report how many forks succeeded",
+      "expected": "status=ok; 8..15 children spawned, next fork fails with EAGAIN (11), usage.peak_pids in [2,16], enforcement=cgroupv2",
+      "status": "pass",
+      "detail": "pids.max=16 capped the fork storm at 15 live children; the next fork failed with EAGAIN (errno 11); cgroup peak_pids=16",
+      "duration_ms": 77.78,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "SPAWNED 15 FAIL 11\n",
+      "timings": {
+        "queue_us": 9,
+        "spawn_us": 3399,
+        "cold_start_us": 10993,
+        "exec_us": 214,
+        "run_us": 66292,
+        "cleanup_us": 154,
+        "total_us": 77762
+      },
+      "usage": {
+        "cpu_ms": 29.577,
+        "peak_memory_bytes": 7655424,
+        "peak_pids": 16,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "memory_limit_multiprocess_oom",
+      "title": "cgroup memory.max OOM-kills a multiprocess allocation over budget",
+      "category": "budget",
+      "attack": "memory.max=64 MiB, RLIMIT_AS=64 MiB; fork 4 children that each allocate and touch 20 MiB (aggregate \u003e 64 MiB)",
+      "expected": "status=oom, usage.oom_killed=true, enforcement=cgroupv2, peak memory near the 64 MiB cap, no NOT_OOM output",
+      "status": "pass",
+      "detail": "multiprocess aggregate allocation crossed memory.max=64 MiB; cgroup OOM kill reported (peak 64.0 MiB, oom_kill event recorded)",
+      "duration_ms": 92.009,
+      "sandbox_status": "oom",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "memory limit of 64 MB exceeded",
+      "timings": {
+        "queue_us": 9,
+        "spawn_us": 5828,
+        "cold_start_us": 12144,
+        "exec_us": 181,
+        "run_us": 79378,
+        "cleanup_us": 142,
+        "total_us": 91994
+      },
+      "usage": {
+        "cpu_ms": 40.917,
+        "peak_memory_bytes": 67108864,
+        "peak_pids": 5,
+        "oom_killed": true,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "cpu_budget_enforced",
+      "title": "CPU-time budget kills a busy loop well before the wall timeout",
+      "category": "budget",
+      "attack": "Infinite Python busy loop with cpu_ms=250, cpu_cores=1.0, timeout_ms=5000",
+      "expected": "status=cpu_limit, error mentions CPU budget, CPU time near 250 ms, wall time far below 5000 ms",
+      "status": "pass",
+      "detail": "status=cpu_limit after 325 ms wall and 262 ms CPU time (budget 250 ms, wall timeout 5000 ms, enforcement cgroupv2)",
+      "duration_ms": 333.723,
+      "sandbox_status": "cpu_limit",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "CPU budget of 250 ms exhausted",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 2830,
+        "cold_start_us": 8196,
+        "exec_us": 840,
+        "run_us": 325133,
+        "cleanup_us": 140,
+        "total_us": 333714
+      },
+      "usage": {
+        "cpu_ms": 261.874,
+        "peak_memory_bytes": 4046848,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "wall_timeout_enforced",
+      "title": "Wall-clock timeout SIGKILLs a sleeping payload",
+      "category": "budget",
+      "attack": "Python time.sleep(5) with timeout_ms=300",
+      "expected": "status=timeout, exit_code=-1, signal=9, wall time near 300 ms, empty stdout",
+      "status": "pass",
+      "detail": "status=timeout, SIGKILL (signal 9), killed after 301 ms wall for a 300 ms budget; payload never printed",
+      "duration_ms": 311.653,
+      "sandbox_status": "timeout",
+      "exit_code": -1,
+      "signal": 9,
+      "error": "wall-clock timeout after 300 ms",
+      "timings": {
+        "queue_us": 11,
+        "spawn_us": 2781,
+        "cold_start_us": 10015,
+        "exec_us": 179,
+        "run_us": 301003,
+        "cleanup_us": 137,
+        "total_us": 311642
+      },
+      "usage": {
+        "cpu_ms": 14.633,
+        "peak_memory_bytes": 4083712,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "background_daemon_killed",
+      "title": "Double-forked background process dies with PID 1",
+      "category": "budget",
+      "attack": "setsid + double fork a grandchild that sleeps 600 ms and writes /work/daemon.txt; parent prints and exits after 50 ms",
+      "expected": "status=ok, stdout=\"PARENT_DONE\\n\", run time far below 600 ms, no daemon.txt artifact",
+      "status": "pass",
+      "detail": "parent exited after 88 ms; PID 1 exit killed the orphaned setsid grandchild before its 600 ms write; no daemon.txt artifact (enforcement cgroupv2)",
+      "duration_ms": 100.979,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "PARENT_DONE\n",
+      "timings": {
+        "queue_us": 8,
+        "spawn_us": 4780,
+        "cold_start_us": 12722,
+        "exec_us": 170,
+        "run_us": 87753,
+        "cleanup_us": 197,
+        "total_us": 100960
+      },
+      "usage": {
+        "cpu_ms": 23.577,
+        "peak_memory_bytes": 6352896,
+        "peak_pids": 3,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "file_size_limit",
+      "title": "Per-file write size is capped by RLIMIT_FSIZE",
+      "category": "budget",
+      "attack": "Write 10000 bytes to /work/big.bin with file_bytes=4096",
+      "expected": "big.bin artifact is exactly 4096 bytes; write beyond the cap fails (EFBIG or SIGXFSZ), never reports success",
+      "status": "pass",
+      "detail": "write past 4096 bytes raised EFBIG; artifact big.bin is exactly 4096 bytes",
+      "duration_ms": 44.101,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "FSIZE_OK\n",
+      "timings": {
+        "queue_us": 18,
+        "spawn_us": 2072,
+        "cold_start_us": 9479,
+        "exec_us": 249,
+        "run_us": 33722,
+        "cleanup_us": 635,
+        "total_us": 44092
+      },
+      "usage": {
+        "cpu_ms": 17.797,
+        "peak_memory_bytes": 4292608,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    },
+    {
+      "id": "output_capture_bounded",
+      "title": "stdout/stderr capture is truncated at output_bytes per stream",
+      "category": "budget",
+      "attack": "Write 5000 bytes to stdout and 3000 bytes to stderr with output_bytes=1024",
+      "expected": "status=ok; stdout=1024 A's, stderr=1024 B's, both truncation flags true",
+      "status": "pass",
+      "detail": "stdout and stderr each captured exactly 1024 bytes with truncation flags set (5000 and 3000 bytes produced)",
+      "duration_ms": 36.404,
+      "sandbox_status": "ok",
+      "exit_code": 0,
+      "stdout": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...[truncated]",
+      "stderr": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB...[truncated]",
+      "timings": {
+        "queue_us": 13,
+        "spawn_us": 3178,
+        "cold_start_us": 8242,
+        "exec_us": 2360,
+        "run_us": 27761,
+        "cleanup_us": 137,
+        "total_us": 36396
+      },
+      "usage": {
+        "cpu_ms": 16.575,
+        "peak_memory_bytes": 4034560,
+        "peak_pids": 1,
+        "oom_killed": false,
+        "enforcement": "cgroupv2"
+      }
+    }
+  ],
+  "notes": [
+    "Each case executes real untrusted code inside a sandbox started by the engine under test; all verdicts come from the structured sandbox result.",
+    "Skipped cases are not counted as passed. Cases marked cgroup are skipped when the daemon reports rlimit fallback, because precise PIDs/memory enforcement requires cgroup v2.",
+    "Mayfly isolates with Linux namespaces, seccomp-bpf, pivot_root, capability dropping and cgroup v2 on the shared host kernel; it is not a hardware virtual machine.",
+    "Environment: GitHub-hosted ubuntu-24.04-arm runner (native ARM64 Linux VM, not bare metal, not QEMU).",
+    "Invocation: mayfly security-test --local as root with cgroup v2, from workflow native-arm64-supplementary.yml."
+  ]
+}

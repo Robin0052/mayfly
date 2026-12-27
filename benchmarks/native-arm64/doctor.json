@@ -1,0 +1,76 @@
+{
+  "version": "0.1.0",
+  "engine": "mayfly-ns-seccomp",
+  "arch": "arm64",
+  "kernel": "7.0.0-1020-azure",
+  "wsl": false,
+  "home": "/tmp/mayfly-home",
+  "rootfs": "/tmp/mayfly-home/rootfs",
+  "rootfs_check": {
+    "ready": true,
+    "python": "usr/bin/python3",
+    "bash": "bin/bash",
+    "metadata": {
+      "mayfly_version": "0.1.0",
+      "alpine_version": "3.25.1",
+      "alpine_branch": "v3.25",
+      "arch": "arm64",
+      "alpine_arch": "aarch64",
+      "mirror": "https://dl-cdn.alpinelinux.org/alpine",
+      "minirootfs_sha256": "ec3045bc27d4fdb0a6f4405f7f8a71058477832225c03f853f062e949d442964",
+      "packages": {
+        "bash": "5.3.9-r2",
+        "libbz2": "1.0.8-r6",
+        "libexpat": "2.11.0-r0",
+        "libffi": "3.8.3-r0",
+        "libgcc": "15.2.0-r9",
+        "libncursesw": "6.6_p20261114-r0",
+        "libpanelw": "6.6_p20261114-r0",
+        "libstdc++": "15.2.0-r9",
+        "mpdecimal": "4.0.1-r0",
+        "ncurses-terminfo-base": "6.6_p20261114-r0",
+        "python3": "3.14.11-r0",
+        "readline": "8.3.3-r1",
+        "sqlite-libs": "3.54.1-r1",
+        "xz-libs": "5.8.5-r0"
+      },
+      "created_at": "2026-12-27T00:08:50Z"
+    }
+  },
+  "engine_ready": true,
+  "helper_sha256": "5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75",
+  "enforcement": "cgroupv2",
+  "cgroup_root": "/sys/fs/cgroup/mayfly",
+  "alpine_version": "3.25.1",
+  "python_package_version": "3.14.11-r0",
+  "bash_package_version": "5.3.9-r2",
+  "max_concurrency": 512,
+  "checks": [
+    {
+      "name": "rootfs",
+      "severity": "ok",
+      "detail": "/tmp/mayfly-home/rootfs is ready (Alpine 3.25.1, python3 3.14.11-r0, bash 5.3.9-r2)"
+    },
+    {
+      "name": "user_namespaces",
+      "severity": "ok",
+      "detail": "max_user_namespaces=58304 (unprivileged user namespaces available)"
+    },
+    {
+      "name": "helper",
+      "severity": "ok",
+      "detail": "embedded mayfly-init (arm64) materialized at <home>/bin, sha256=5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75"
+    },
+    {
+      "name": "cgroup",
+      "severity": "ok",
+      "detail": "cgroup v2 enforcement active at /sys/fs/cgroup/mayfly (memory.max, pids.max, cpu.max, cpu.stat)"
+    },
+    {
+      "name": "self_test",
+      "severity": "ok",
+      "detail": "probe sandbox succeeded: cold_start=8.55 ms, enforcement=cgroupv2, cgroup=true, total=10.65 ms"
+    }
+  ],
+  "ok": true
+}
