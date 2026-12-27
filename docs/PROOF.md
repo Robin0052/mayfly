@@ -75,26 +75,48 @@ WSL2 reports.
 
 A separate supplementary native-`arm64` validation (not one of the 15 proof
 artifacts, not bare metal, and not a performance benchmark) is recorded in
-[`benchmarks/native-arm64/`](../benchmarks/native-arm64/README.md). Workflow
-run [52029399800](https://github.com/Robin0052/mayfly/actions/runs/52029399800)
-at commit `ec25e35262a1fb77d25700659ab40065f340de6e` built `bin/mayfly-arm64`
-with Go `go1.25.14` on a GitHub-hosted `ubuntu-24.04-arm` runner (native ARM64
-Linux VM: ARM `Neoverse-N2`, 4 CPUs, Ubuntu 24.04.5 LTS, kernel
-`7.0.0-1020-azure`, cgroup v2; not bare metal and not QEMU) and ran as root
-with `MAYFLY_HOME=/tmp/mayfly-home`: `setup` succeeded, `doctor` passed all
-five checks with `enforcement: cgroupv2`, the Python smoke test returned `42`
-(`cold_start_us=11292`, `enforcement: cgroupv2`), and the standard 43-case
-in-process security suite (scale 1, no `--emulation-scale`) passed 43/43 with
-0 failed, 0 skipped and 20 SIGSYS kills at `2026-12-27T00:08:50Z`. The
-CI-built binary SHA-256 is
-`276d02c5b3327d795d52b9797ce278344d283efd8007d95504072de4e96fc5e0`, the
-embedded arm64 helper SHA-256 is
-`5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75`, and the
-report notes explicitly record the runner as a native ARM64 Linux VM, not bare
-metal and not QEMU. The `bare metal / unknown` header in `doctor.txt` is the
-environment probe's fallback label, not a bare-metal claim. This single VM run
-did not exercise unprivileged or daemon-API paths on native arm64, and its
-binary differs from the release zip's cross-compiled `bin/mayfly-arm64`.
+[`benchmarks/native-arm64/`](../benchmarks/native-arm64/README.md). It covers
+two [`native-arm64-supplementary`](../.github/workflows/native-arm64-supplementary.yml)
+workflow runs on GitHub-hosted `ubuntu-24.04-arm` runners (native ARM64 Linux
+VMs: ARM `Neoverse-N2`, 4 CPUs, Ubuntu 24.04.5 LTS, kernel
+`7.0.0-1020-azure`, cgroup v2; not bare metal and not QEMU), both as root with
+`MAYFLY_HOME` under `/tmp`:
+
+- **CI-built binary (run
+  [52029399800](https://github.com/Robin0052/mayfly/actions/runs/52029399800),
+  commit `ec25e35262a1fb77d25700659ab40065f340de6e`):** built `bin/mayfly-arm64`
+  from source with Go `go1.25.14` (SHA-256
+  `276d02c5b3327d795d52b9797ce278344d283efd8007d95504072de4e96fc5e0`, embedded
+  arm64 helper `5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75`)
+  and ran with `MAYFLY_HOME=/tmp/mayfly-home`: `setup` succeeded, `doctor`
+  passed all five checks with `enforcement: cgroupv2`, the Python smoke test
+  returned `42` (`cold_start_us=11292`, `enforcement: cgroupv2`), and the
+  standard 43-case in-process security suite (scale 1, no
+  `--emulation-scale`) passed 43/43 with 0 failed, 0 skipped and 20 SIGSYS
+  kills at `2026-12-27T00:08:50Z`.
+- **Release-prebuilt binary (run
+  [52031523558](https://github.com/Robin0052/mayfly/actions/runs/52031523558),
+  commit `e8359810de1cf8e94c413416e21618c16ee11250`):** downloaded the `v0.1.0`
+  release zip, extracted the prebuilt `bin/mayfly-arm64` (Go `go1.27.5`,
+  7,536,800 bytes, SHA-256
+  `8E08597643223F6B2FEB91CC84CCA86140D0A049CAF7E54767B6F7A042E65C2B`, matching
+  the release asset; embedded helper
+  `5ddbc5a01ff30b846b0d4600e06311f2457f2c58971b4d6f849c5baf277ccd75`) and ran
+  with `MAYFLY_HOME=/tmp/mayfly-home-release`: `setup` succeeded, `doctor`
+  passed all five checks with `enforcement: cgroupv2`, the Python smoke test
+  returned `42` (`cold_start_us=7438`, `enforcement: cgroupv2`), and the
+  standard 43-case in-process security suite passed 43/43 with 0 failed, 0
+  skipped and 20 SIGSYS kills at `2026-12-27T00:28:15Z`.
+
+The report notes explicitly record both runners as native ARM64 Linux VMs, not
+bare metal and not QEMU, and the release-prebuilt notes identify the binary as
+extracted from the `v0.1.0` release zip rather than the CI build. The
+`bare metal / unknown` header in each `doctor.txt` is the environment probe's
+fallback label, not a bare-metal claim. These two VM runs did not exercise
+unprivileged or daemon-API paths on native arm64. The top-level files in
+`benchmarks/native-arm64/` are retained from run 52029399800 and the
+release-prebuilt files from run 52031523558 are in
+`benchmarks/native-arm64/release-prebuilt/`.
 
 Two separate supplementary checks of the `arm64` build under QEMU full-system
 TCG emulation (neither is one of the 15 proof artifacts, neither is native
@@ -129,7 +151,7 @@ arm64 helper SHA-256
   the `emulation` block and per-case `adaptation` strings.
 
 Native bare-metal Linux remains unvalidated, and no native-`arm64`
-performance claims are made; the native-arm64 VM run above is functional
+performance claims are made; the native-arm64 VM runs above are functional
 validation only.
 
 ### Binary provenance
@@ -164,13 +186,15 @@ validation only.
   The current arm64 build from this same updated tree is
   [`bin/mayfly-arm64`](../bin/mayfly-arm64), 7,536,800 bytes, SHA-256
   `8E08597643223F6B2FEB91CC84CCA86140D0A049CAF7E54767B6F7A042E65C2B`; it is
-  used only for the supplementary adapted emulated-arm64 check described
-  above, not for any of the 15 proof artifacts. A separate CI-built arm64
-  binary from commit `ec25e35` (Go `go1.25.14`, SHA-256
+  the binary used for the supplementary adapted emulated-arm64 check described
+  above and for the supplementary native-arm64 run 52031523558
+  (`release-prebuilt/` in
+  [`benchmarks/native-arm64/`](../benchmarks/native-arm64/README.md)), not for
+  any of the 15 proof artifacts. A separate CI-built arm64 binary from commit
+  `ec25e35` (Go `go1.25.14`, SHA-256
   `276d02c5b3327d795d52b9797ce278344d283efd8007d95504072de4e96fc5e0`) was
-  used for the supplementary native-arm64 VM run in
-  [`benchmarks/native-arm64/`](../benchmarks/native-arm64/README.md), also not
-  one of the 15 proof artifacts.
+  used for the supplementary native-arm64 VM run 52029399800 in the same
+  directory, also not one of the 15 proof artifacts.
 - The `mayfly-init` helper is embedded in the binary via `go:embed` and
   materialized at runtime under `<MAYFLY_HOME>/bin/`; its SHA-256 above is
   recorded in the benchmark and security reports and in the `doctor` outputs.
@@ -1068,12 +1092,14 @@ under your own load before relying on latency figures.
    from outside is a misconfiguration that falls back to rlimit, and the
    current `doctor` reports it as a warning instead of claiming cgroup
    enforcement. Native bare-metal Linux remains unvalidated by these
-   artifacts. Outside the 15 proof artifacts, native `arm64` has one
-   supplementary GitHub-hosted ARM64 VM run (not bare metal, not a benchmark)
+   artifacts. Outside the 15 proof artifacts, native `arm64` has two
+   supplementary GitHub-hosted ARM64 VM runs (not bare metal, not benchmarks)
    in [`benchmarks/native-arm64/`](../benchmarks/native-arm64/README.md):
    `setup`, `doctor`, Python smoke and the standard 43/43 suite passed as root
-   with cgroup v2 using a CI-built binary; this adds functional native-arm64
-   evidence only, with no performance or bare-metal claim. Two separate
+   with cgroup v2 using both a CI-built binary (run 52029399800) and the
+   release zip's prebuilt `bin/mayfly-arm64` (run 52031523558); this adds
+   functional native-arm64 evidence for both binaries only, with no
+   performance or bare-metal claim. Two separate
    supplementary QEMU TCG checks (also not proof artifacts) exercised the
    arm64 binary and helper and are recorded in
    [`benchmarks/emulated-arm64/`](../benchmarks/emulated-arm64/README.md):
@@ -1134,7 +1160,8 @@ under your own load before relying on latency figures.
    checked-in `bin/mayfly` was later rebuilt with the opt-in
    `--emulation-scale` flag and those 15 files were not regenerated. The
    supplementary emulated-arm64 files live separately in
-   `benchmarks/emulated-arm64/` and the supplementary native-arm64 files in
+   `benchmarks/emulated-arm64/` and the supplementary native-arm64 files
+   (CI-built top-level set and `release-prebuilt/`) in
    `benchmarks/native-arm64/`; neither set is part of the 15 proof artifacts.
    The delegated
    security report's free-form note says `2026-12-25` (operator local date in
