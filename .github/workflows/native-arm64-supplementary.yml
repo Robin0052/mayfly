@@ -55,14 +55,14 @@ jobs:
       - name: Bootstrap rootfs as root
         run: |
           set -euo pipefail
-          export MAYFLY_HOME="$PWD/.mayfly-home"
+          export MAYFLY_HOME="/tmp/mayfly-home"
           sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
             ./bin/mayfly-arm64 setup 2>&1 | tee native-arm64-out/setup.log
 
       - name: Run doctor as root
         run: |
           set -euo pipefail
-          export MAYFLY_HOME="$PWD/.mayfly-home"
+          export MAYFLY_HOME="/tmp/mayfly-home"
           sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
             ./bin/mayfly-arm64 doctor --json > native-arm64-out/doctor.json 2> native-arm64-out/doctor.stderr
           sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
@@ -72,7 +72,7 @@ jobs:
       - name: Run Python smoke test
         run: |
           set -euo pipefail
-          export MAYFLY_HOME="$PWD/.mayfly-home"
+          export MAYFLY_HOME="/tmp/mayfly-home"
           sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
             ./bin/mayfly-arm64 run --local --lang python -e 'print(6 * 7)' \
             > native-arm64-out/run-python.json
@@ -81,7 +81,7 @@ jobs:
       - name: Run 43-case security suite as root
         run: |
           set -euo pipefail
-          export MAYFLY_HOME="$PWD/.mayfly-home"
+          export MAYFLY_HOME="/tmp/mayfly-home"
           sudo env MAYFLY_HOME="$MAYFLY_HOME" PATH="$PATH" \
             ./bin/mayfly-arm64 security-test --local \
             --json-out "$PWD/native-arm64-out/security-report.json" \
