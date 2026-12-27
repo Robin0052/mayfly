@@ -139,7 +139,7 @@ jobs:
             "mayfly-v0.1.0/bin/mayfly-arm64" -d "$work/extracted"
           install -m 0755 "$work/extracted/mayfly-v0.1.0/bin/mayfly-arm64" bin/mayfly-arm64
           echo "8e08597643223f6b2feb91cc84cca86140d0a049caf7e54767b6f7a042e65c2b  bin/mayfly-arm64" \
-            | sha256sum -c - | tee native-arm64-release-out/binary.sha256
+            | tee native-arm64-release-out/binary.sha256 | sha256sum -c -
           file bin/mayfly-arm64 >> native-arm64-release-out/environment.txt
           ./bin/mayfly-arm64 version | tee native-arm64-release-out/version.txt
 
